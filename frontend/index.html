@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediMind AI | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+<script src="layout.js"></script>
+<style>
+    /* ===== Dashboard (floating-card design, light + dark) ===== */
+    .app { display: block; min-height: 0; }
+    .main-content { width: 100% !important; padding: 8px 0 24px !important; max-width: 1500px; margin: 0 auto; }
+    .main-content > * { max-width: none; }
+    .hbd { color: var(--hb-ink); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+    .hbd * { box-sizing: border-box; }
+    .hbd h1, .hbd h2, .hbd h3, .hbd p { margin: 0; }
+
+    .hbd-card {
+        background: var(--hb-card); border: 1px solid var(--hb-line); border-radius: 24px;
+        box-shadow: var(--hb-shadow); padding: 20px 22px; min-width: 0;
+    }
+
+    /* row 1 : welcome + 3 stats */
+    .hbd-top { display: grid; grid-template-columns: 1.3fr repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .hbd-welcome { display: flex; flex-direction: column; gap: 10px; }
+    .hbd-date {
+        align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 9px;
+        border-radius: 999px; background: var(--hb-soft); font-size: 12px; font-weight: 600; color: var(--hb-ink);
+    }
+    .hbd-date i { width: 7px; height: 7px; border-radius: 50%; background: var(--hb-mint); display: inline-block; }
+    .hbd-welcome h1 { font-size: 30px; line-height: 1.12; letter-spacing: -.9px; font-weight: 800; }
+    .hbd-welcome h1 span { color: var(--hb-accent); }
+    .hbd-welcome p { font-size: 13px; line-height: 1.55; color: var(--hb-mut); }
+    .hbd-welcome p b { color: var(--hb-ink); }
+    .hbd-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .hbd-btn {
+        display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px; border-radius: 999px;
+        font-size: 13px; font-weight: 700; text-decoration: none; border: 1px solid var(--hb-line);
+        background: var(--hb-card); color: var(--hb-ink); transition: transform .15s, background .2s;
+    }
+    .hbd-btn svg { width: 15px; height: 15px; }
+    .hbd-btn:hover { background: var(--hb-soft); transform: translateY(-1px); }
+    .hbd-btn.p { background: var(--hb-accent); color: #fff; border-color: transparent; }
+    .hbd-btn.p:hover { background: var(--hb-accent); filter: brightness(1.08); }
+    html.hb-dark .hbd-btn.p { color: #062a1b; }
+
+    .hbd-stat { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 168px; }
+    .hbd-stat .lbl { font-size: 13px; font-weight: 600; color: var(--hb-ink); max-width: 70%; }
+    .hbd-chip {
+        position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center; color: #fff;
+    }
+    .hbd-chip svg { width: 19px; height: 19px; }
+    .hbd-chip.g { background: linear-gradient(135deg, #34c58a, #1d8a5c); }
+    .hbd-chip.b { background: linear-gradient(135deg, #5aa7e8, #3a6fcf); }
+    .hbd-chip.o { background: linear-gradient(135deg, #f6b94e, #e08a1e); }
+    .hbd-stat .num { margin-top: 16px; font-size: 34px; font-weight: 800; letter-spacing: -1.2px; line-height: 1; }
+    .hbd-stat .sub { margin-top: 8px; font-size: 12px; color: var(--hb-mut); }
+    .hbd-stat .sub em { font-style: normal; font-weight: 700; color: var(--hb-accent); }
+    .hbd-spark { position: absolute; right: 12px; bottom: 14px; width: 46%; height: 44px; }
+    .hbd-ring {
+        position: absolute; right: -38px; bottom: -46px; width: 150px; height: 150px; border-radius: 50%;
+        border: 14px solid var(--hb-accent-soft); pointer-events: none;
+    }
+
+    /* row 3 : chart + gauge */
+    .hbd-mid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 14px; margin: 14px 0; }
+    .hbd-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+    .hbd-head h2 { font-size: 16px; font-weight: 800; letter-spacing: -.3px; }
+    .hbd-head p { font-size: 12px; color: var(--hb-mut); margin-top: 3px; }
+    .hbd-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--hb-mut); align-items: center; }
+    .hbd-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .hbd-legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .hbd-card.hbd-col { display: flex; flex-direction: column; }
+    .hbd-chart { position: relative; flex: 1; min-height: 250px; }
+    .hbd-chart svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+    .hbd-tip {
+        position: absolute; z-index: 3; min-width: 140px; padding: 11px 14px; border-radius: 14px; pointer-events: none;
+        background: var(--hb-card); border: 1px solid var(--hb-line); box-shadow: 0 14px 36px rgba(0,0,0,.18);
+        font-size: 12px; display: none;
+    }
+    .hbd-tip b { display: block; margin-bottom: 7px; font-size: 13px; }
+    .hbd-tip div { display: flex; align-items: center; gap: 7px; margin-top: 4px; color: var(--hb-mut); }
+    .hbd-tip div i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .hbd-tip div strong { margin-left: auto; color: var(--hb-ink); }
+
+    .hbd-gauge { position: relative; display: flex; flex-direction: column; }
+    .hbd-gauge-wrap { position: relative; width: 100%; max-width: 300px; margin: 6px auto 0; }
+    .hbd-gauge-wrap svg { width: 100%; display: block; }
+    .hbd-gauge-c { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; }
+    .hbd-gauge-c b { display: block; font-size: 30px; font-weight: 800; letter-spacing: -1px; }
+    .hbd-gauge-c span { font-size: 12px; color: var(--hb-mut); }
+    .hbd-rows { margin-top: 16px; display: grid; gap: 10px; }
+    .hbd-row {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px;
+        border-radius: 14px; background: var(--hb-soft); font-size: 12.5px; color: var(--hb-mut);
+    }
+    .hbd-row b { color: var(--hb-ink); font-size: 13px; text-align: right; }
+    .hbd-row a { color: var(--hb-accent); font-weight: 700; text-decoration: none; }
+
+    /* row 4 : recent activity */
+    .hbd-low { display: block; }
+
+    /* recent activity re-skin (shared classes from style.css) */
+    #recentActivities .activity-item { border-color: var(--hb-line); }
+    #recentActivities .activity-content strong { color: var(--hb-ink); }
+    #recentActivities .activity-content small { color: var(--hb-mut); }
+    .hbd .activity-empty { background: var(--hb-soft); border: 1px dashed var(--hb-line); border-radius: 18px; color: var(--hb-mut); }
+    .hbd .activity-empty strong { color: var(--hb-ink); }
+    .hbd .view-all-link { background: var(--hb-soft); border-color: var(--hb-line); color: var(--hb-accent); border-radius: 999px; }
+    html.hb-dark .activity-icon.act-created, html.hb-dark .activity-icon.act-updated,
+    html.hb-dark .activity-icon.act-deleted, html.hb-dark .activity-icon.act-assessed,
+    html.hb-dark .activity-icon.act-default { background: var(--hb-soft); }
+
+    .hbd-foot { margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px;
+        font-size: 11.5px; color: var(--hb-mut); padding: 0 6px; }
+
+    #bodyMapRoot { margin: 0; }
+
+    @media (max-width: 1180px) {
+        .hbd-top { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .hbd-welcome { grid-column: 1 / -1; }
+        .hbd-mid, .hbd-low { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+        .hbd-top { grid-template-columns: 1fr; }
+        .hbd-welcome h1 { font-size: 25px; }
+        .hbd-spark { width: 40%; }
+    }
+</style>
+</head>
+<body>
+
+<div class="app">
+<main class="main-content hbd" id="dashboard">
+
+    <!-- ROW 1 : welcome + stats -->
+    <section class="hbd-top">
+        <div class="hbd-card hbd-welcome">
+            <span class="hbd-date"><i></i><span id="hbdDate">Today</span></span>
+            <h1 id="hbdGreet">Welcome back!</h1>
+            <p id="hbdSummary">Here is your personal health space.</p>
+            <div class="hbd-btns">
+                <a class="hbd-btn p" href="diagnosis.html">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    <span data-i18n>AI Diagnosis</span>
+                </a>
+                <a class="hbd-btn" href="history.html">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                    <span data-i18n>Add record</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="hbd-card hbd-stat">
+            <div class="lbl" data-i18n>Health Records</div>
+            <span class="hbd-chip g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4h6v3H9z"/><path d="M9 13h6M9 17h4"/></svg></span>
+            <div class="num" id="healthRecordsCount">00</div>
+            <div class="sub" id="recordsSub">Your saved records</div>
+            <svg class="hbd-spark" id="sparkRecords" viewBox="0 0 100 40" preserveAspectRatio="none"></svg>
+        </div>
+
+        <div class="hbd-card hbd-stat">
+            <div class="lbl" data-i18n>AI Assessments</div>
+            <span class="hbd-chip b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+            <div class="num" id="aiAssessmentsCount">00</div>
+            <div class="sub" id="assessSub">Previous assessments</div>
+            <svg class="hbd-spark" id="sparkAssess" viewBox="0 0 100 40" preserveAspectRatio="none"></svg>
+        </div>
+
+        <div class="hbd-card hbd-stat">
+            <div class="lbl" data-i18n>Health Activity</div>
+            <span class="hbd-chip o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div class="num" id="healthActivityCount">00</div>
+            <div class="sub" id="activitySub">Recent activities</div>
+            <svg class="hbd-spark" id="sparkActivity" viewBox="0 0 100 40" preserveAspectRatio="none"></svg>
+        </div>
+    </section>
+
+    <!-- ROW 2 : body map (built by bodymap.js) -->
+    <section id="bodyMapRoot"></section>
+
+    <!-- ROW 3 : chart + profile gauge -->
+    <section class="hbd-mid">
+        <div class="hbd-card hbd-col">
+            <div class="hbd-head">
+                <div>
+                    <h2 data-i18n>Health Statistics</h2>
+                    <p data-i18n>Records and AI assessments over the last 6 months.</p>
+                </div>
+                <div class="hbd-legend">
+                    <span><i style="background:#1d9a68"></i><span data-i18n>Records</span></span>
+                    <span><i style="background:#4f7fd9"></i><span data-i18n>AI assessments</span></span>
+                </div>
+            </div>
+            <div class="hbd-chart" id="hbdChart"></div>
+        </div>
+
+        <div class="hbd-card hbd-gauge">
+            <div class="hbd-head">
+                <div>
+                    <h2 data-i18n>Profile completeness</h2>
+                    <p data-i18n>Fill your profile for better care.</p>
+                </div>
+            </div>
+            <div class="hbd-gauge-wrap">
+                <svg viewBox="0 0 200 112" id="hbdGaugeSvg"></svg>
+                <div class="hbd-gauge-c"><b id="hbdPct">0%</b><span data-i18n>Profile complete</span></div>
+            </div>
+            <div class="hbd-rows">
+                <div class="hbd-row"><span data-i18n>Next appointment</span><b id="hbdNextAppt">None booked</b></div>
+                <div class="hbd-row"><span data-i18n>Last pain level</span><b id="hbdLastPain">—</b></div>
+                <div class="hbd-row"><span data-i18n>Missing details</span><b id="hbdMissing"><a href="profile.html" data-i18n>Open profile</a></b></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROW 4 : recent activity -->
+    <section class="hbd-low">
+        <div class="hbd-card activity-card">
+            <div class="hbd-head">
+                <div>
+                    <h2 data-i18n>Recent Activity</h2>
+                    <p data-i18n>Your recent health activities.</p>
+                </div>
+                <a href="activities.html" class="view-all-link" id="viewAllLink" data-i18n>View All →</a>
+            </div>
+
+            <div id="recentActivities">
+                <div class="activity-empty">
+                    <div>◷</div>
+                    <strong data-i18n>No recent activity</strong>
+                    <small data-i18n>Start using MediMind AI to see your activity.</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="hbd-foot">
+        <span data-i18n>MediMind AI · Your Health Companion</span>
+        <span data-i18n>Medical information is educational, not a confirmed diagnosis.</span>
+    </footer>
+
+</main>
+</div>
+
+<script src="activity.js"></script>
+<script src="bodymap.js"></script>
+<script>
+(function () {
+    "use strict";
+
+    var NS = "http://www.w3.org/2000/svg";
+
+    var BN = {
+        "AI Diagnosis": "এআই ডায়াগনসিস", "Add record": "রেকর্ড যোগ করুন",
+        "Health Records": "স্বাস্থ্য রেকর্ড", "AI Assessments": "এআই মূল্যায়ন", "Health Activity": "স্বাস্থ্য কার্যক্রম",
+        "Health Statistics": "স্বাস্থ্য পরিসংখ্যান",
+        "Records and AI assessments over the last 6 months.": "গত ৬ মাসের রেকর্ড ও এআই মূল্যায়ন।",
+        "Records": "রেকর্ড", "AI assessments": "এআই মূল্যায়ন",
+        "Profile completeness": "প্রোফাইল সম্পূর্ণতা", "Fill your profile for better care.": "ভালো সেবার জন্য প্রোফাইল পূরণ করুন।",
+        "Profile complete": "প্রোফাইল সম্পূর্ণ", "Next appointment": "পরবর্তী অ্যাপয়েন্টমেন্ট",
+        "Last pain level": "সর্বশেষ ব্যথার মাত্রা", "Missing details": "অসম্পূর্ণ তথ্য",
+        "None booked": "কোনোটি নেই", "All set": "সব ঠিক আছে", "Open profile": "প্রোফাইল খুলুন",
+        "Recent Activity": "সাম্প্রতিক কার্যক্রম", "Your recent health activities.": "আপনার সাম্প্রতিক স্বাস্থ্য কার্যক্রম।",
+        "View All →": "সব দেখুন →", "No recent activity": "কোনো সাম্প্রতিক কার্যক্রম নেই",
+        "Start using MediMind AI to see your activity.": "আপনার কার্যক্রম দেখতে MediMind AI ব্যবহার শুরু করুন।",
+        "MediMind AI · Your Health Companion": "MediMind AI · আপনার স্বাস্থ্য সহচর",
+        "Medical information is educational, not a confirmed diagnosis.": "চিকিৎসা তথ্য শুধু শিক্ষামূলক, নিশ্চিত রোগ নির্ণয় নয়।",
+        "Good morning": "শুভ সকাল", "Good afternoon": "শুভ বিকাল", "Good evening": "শুভ সন্ধ্যা",
+        "Your saved records": "আপনার সংরক্ষিত রেকর্ড", "Previous assessments": "আগের মূল্যায়ন", "Recent activities": "সাম্প্রতিক কার্যক্রম",
+        "No change this week": "এই সপ্তাহে কোনো পরিবর্তন নেই", "there": "বন্ধু"
+    };
+    var BN_ON = false;
+    try { BN_ON = localStorage.getItem("healthBridgeLanguage") === "bn"; } catch (e) {}
+    function tr(text) { return BN_ON && BN[text] ? BN[text] : text; }
+    function LOC() { return BN_ON ? "bn-BD" : undefined; }
+
+    document.querySelectorAll("[data-i18n]").forEach(function (node) {
+        node.textContent = tr(node.textContent.trim());
+    });
+
+
+    function list(key) {
+        try {
+            var v = JSON.parse(localStorage.getItem(key) || "[]");
+            return Array.isArray(v) ? v : [];
+        } catch (e) { return []; }
+    }
+    function obj(key) {
+        try {
+            var v = JSON.parse(localStorage.getItem(key) || "{}");
+            return v && typeof v === "object" ? v : {};
+        } catch (e) { return {}; }
+    }
+    function pad(n) { return String(n).padStart(2, "0"); }
+    function ts(v) { var t = new Date(v).getTime(); return isNaN(t) ? 0 : t; }
+    function el(name, attrs) {
+        var n = document.createElementNS(NS, name);
+        Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+        return n;
+    }
+
+    /* ---------- greeting ---------- */
+    function greeting() {
+        var h = new Date().getHours();
+        return tr(h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening");
+    }
+
+    function updateWelcome(records, assessments) {
+        var profile = obj("healthBridgeProfile");
+        var first = (profile.name || "").trim().split(/\s+/)[0];
+
+        document.getElementById("hbdDate").textContent =
+            new Date().toLocaleDateString(LOC(), { weekday: "long", month: "short", day: "numeric" });
+
+        var h1 = document.getElementById("hbdGreet");
+        h1.textContent = "";
+        h1.appendChild(document.createTextNode(greeting() + ","));
+        h1.appendChild(document.createElement("br"));
+        var span = document.createElement("span");
+        span.textContent = (first || (BN_ON ? "বন্ধু" : "there")) + "!";
+        h1.appendChild(span);
+
+        var upcoming = upcomingAppointments().length;
+        var p = document.getElementById("hbdSummary");
+        p.textContent = "";
+        (BN_ON ? [
+            ["আপনার স্বাস্থ্য স্পেসে আজ আছে — "],
+            [String(records.length), true], [" টি রেকর্ড, "],
+            [String(assessments.length), true], [" টি এআই মূল্যায়ন এবং "],
+            [String(upcoming), true], [" টি আসন্ন অ্যাপয়েন্টমেন্ট।"]
+        ] : [
+            ["Here is what is on your health space today — "],
+            [String(records.length), true], [records.length === 1 ? " record, " : " records, "],
+            [String(assessments.length), true], [assessments.length === 1 ? " AI assessment and " : " AI assessments and "],
+            [String(upcoming), true], [upcoming === 1 ? " upcoming appointment." : " upcoming appointments."]
+        ]).forEach(function (part) {
+            if (part[1]) {
+                var b = document.createElement("b");
+                b.textContent = part[0];
+                p.appendChild(b);
+            } else {
+                p.appendChild(document.createTextNode(part[0]));
+            }
+        });
+    }
+
+    /* ---------- sparklines (last 7 days) ---------- */
+    function lastSevenDays(items, dateOf) {
+        var counts = [0, 0, 0, 0, 0, 0, 0];
+        var start = new Date(); start.setHours(0, 0, 0, 0);
+        start = start.getTime() - 6 * 86400000;
+
+        items.forEach(function (item) {
+            var t = ts(dateOf(item));
+            if (!t) return;
+            var d = new Date(t); d.setHours(0, 0, 0, 0);
+            var idx = Math.round((d.getTime() - start) / 86400000);
+            if (idx >= 0 && idx <= 6) counts[idx]++;
+        });
+        return counts;
+    }
+
+    function drawSpark(id, data, color) {
+        var svg = document.getElementById(id);
+        svg.innerHTML = "";
+
+        var max = Math.max.apply(null, data.concat([1]));
+        var pts = data.map(function (v, i) {
+            return [i * (100 / 6), 36 - (v / max) * 30];
+        });
+
+        var d = "M" + pts[0][0] + " " + pts[0][1];
+        for (var i = 1; i < pts.length; i++) {
+            var mx = (pts[i - 1][0] + pts[i][0]) / 2;
+            d += " C" + mx + " " + pts[i - 1][1] + "," + mx + " " + pts[i][1] + "," + pts[i][0] + " " + pts[i][1];
+        }
+
+        svg.appendChild(el("path", { d: d, fill: "none", stroke: color, "stroke-width": 2.2,
+            "stroke-linecap": "round", "vector-effect": "non-scaling-stroke" }));
+    }
+
+    function trendText(data) {
+        var week = data.reduce(function (a, b) { return a + b; }, 0);
+        return week ? (BN_ON ? "এই সপ্তাহে +" + week : "+" + week + " this week") : tr("No change this week");
+    }
+
+    /* ---------- bar chart (last 6 months) ---------- */
+    function monthBuckets() {
+        var out = [], now = new Date();
+        for (var i = 5; i >= 0; i--) {
+            var d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+            out.push({
+                y: d.getFullYear(), m: d.getMonth(),
+                label: d.toLocaleDateString(LOC(), { month: "short" }),
+                full: d.toLocaleDateString(LOC(), { month: "long", year: "numeric" }),
+                rec: 0, ai: 0
+            });
+        }
+        return out;
+    }
+
+    function drawChart(records, assessments) {
+        var box = document.getElementById("hbdChart");
+        box.innerHTML = "";
+
+        var buckets = monthBuckets();
+        function put(items, key) {
+            items.forEach(function (it) {
+                var t = ts(it.date);
+                if (!t) return;
+                var d = new Date(t);
+                buckets.forEach(function (b) { if (b.y === d.getFullYear() && b.m === d.getMonth()) b[key]++; });
+            });
+        }
+        put(records, "rec");
+        put(assessments, "ai");
+
+        var max = Math.max.apply(null, buckets.map(function (b) { return Math.max(b.rec, b.ai); }).concat([4]));
+        var top = Math.ceil(max / 2) * 2;
+
+        var W = Math.max(320, box.clientWidth), H = Math.max(220, box.clientHeight), L = 34, B = 28, T = 10, R = 8;
+        var innerW = W - L - R, innerH = H - B - T;
+
+        var svg = el("svg", { viewBox: "0 0 " + W + " " + H });
+        svg.setAttribute("role", "img");
+        svg.setAttribute("aria-label", "Records and AI assessments per month");
+
+        for (var g = 0; g <= 4; g++) {
+            var y = T + innerH - (g / 4) * innerH;
+            svg.appendChild(el("line", { x1: L, x2: W - R, y1: y, y2: y, stroke: "currentColor", "stroke-opacity": g === 0 ? .25 : .1, "stroke-dasharray": g === 0 ? "" : "3 4" }));
+            var tl = el("text", { x: L - 8, y: y + 4, "text-anchor": "end", "font-size": 11, fill: "currentColor", "fill-opacity": .55 });
+            tl.textContent = String(Math.round((g / 4) * top));
+            svg.appendChild(tl);
+        }
+
+        var slot = innerW / buckets.length;
+        var tip = document.createElement("div");
+        tip.className = "hbd-tip";
+        box.appendChild(tip);
+
+        buckets.forEach(function (b, i) {
+            var cx = L + slot * i + slot / 2;
+            var bw = Math.min(22, slot * 0.28);
+
+            [["rec", "#1d9a68", -bw - 2], ["ai", "#4f7fd9", 2]].forEach(function (s) {
+                var h = (b[s[0]] / top) * innerH;
+                var bar = el("rect", { x: cx + s[2], y: T + innerH - h, width: bw, height: Math.max(h, b[s[0]] ? 3 : 0), rx: 5, fill: s[1] });
+                svg.appendChild(bar);
+            });
+
+            var lbl = el("text", { x: cx, y: H - 8, "text-anchor": "middle", "font-size": 11.5, fill: "currentColor", "fill-opacity": .6 });
+            lbl.textContent = b.label;
+            svg.appendChild(lbl);
+
+            var hit = el("rect", { x: L + slot * i, y: T, width: slot, height: innerH + B, fill: "transparent" });
+            hit.style.cursor = "pointer";
+            hit.addEventListener("mouseenter", function () {
+                tip.innerHTML = "";
+                var t = document.createElement("b"); t.textContent = b.full; tip.appendChild(t);
+                [["#1d9a68", tr("Records"), b.rec], ["#4f7fd9", tr("AI assessments"), b.ai]].forEach(function (r) {
+                    var row = document.createElement("div");
+                    var dot = document.createElement("i"); dot.style.background = r[0];
+                    var name = document.createElement("span"); name.textContent = r[1];
+                    var val = document.createElement("strong"); val.textContent = String(r[2]);
+                    row.appendChild(dot); row.appendChild(name); row.appendChild(val);
+                    tip.appendChild(row);
+                });
+                tip.style.display = "block";
+                var left = cx - tip.offsetWidth / 2;
+                left = Math.max(4, Math.min(box.clientWidth - tip.offsetWidth - 4, left));
+                tip.style.left = left + "px";
+                tip.style.top = "6px";
+            });
+            hit.addEventListener("mouseleave", function () { tip.style.display = "none"; });
+            svg.appendChild(hit);
+        });
+
+        svg.style.color = "var(--hb-ink)";
+        box.insertBefore(svg, tip);
+    }
+
+    /* ---------- gauge (profile completeness) ---------- */
+    var PROFILE_FIELDS = [
+        ["name", "name"], ["email", "email"], ["phone", "phone"], ["dob", "date of birth"],
+        ["gender", "gender"], ["blood", "blood group"], ["address", "address"], ["emergency", "emergency contact"]
+    ];
+
+    function drawGauge(pct) {
+        var svg = document.getElementById("hbdGaugeSvg");
+        svg.innerHTML = "";
+
+        var cx = 100, cy = 104, r1 = 62, r2 = 94, ticks = 44;
+        for (var i = 0; i < ticks; i++) {
+            var a = Math.PI - (i / (ticks - 1)) * Math.PI;
+            var on = (i / (ticks - 1)) * 100 <= pct;
+            svg.appendChild(el("line", {
+                x1: cx + Math.cos(a) * r1, y1: cy - Math.sin(a) * r1,
+                x2: cx + Math.cos(a) * r2, y2: cy - Math.sin(a) * r2,
+                stroke: on ? "#1d9a68" : "currentColor", "stroke-opacity": on ? 1 : .14,
+                "stroke-width": 2.6, "stroke-linecap": "round"
+            }));
+        }
+        svg.style.color = "var(--hb-ink)";
+    }
+
+    function updateProfile() {
+        var profile = obj("healthBridgeProfile");
+        var filled = 0, missing = [];
+
+        PROFILE_FIELDS.forEach(function (f) {
+            if (String(profile[f[0]] || "").trim()) filled++;
+            else missing.push(f[1]);
+        });
+
+        var pct = Math.round((filled / PROFILE_FIELDS.length) * 100);
+        document.getElementById("hbdPct").textContent = pct + "%";
+        drawGauge(pct);
+
+        var m = document.getElementById("hbdMissing");
+        m.textContent = "";
+        if (!missing.length) {
+            m.textContent = tr("All set");
+        } else {
+            var a = document.createElement("a");
+            a.href = "profile.html";
+            a.textContent = BN_ON ? missing.length + " টি বাকি — প্রোফাইল খুলুন" : missing.length + " left — open profile";
+            m.appendChild(a);
+        }
+    }
+
+    /* ---------- appointments / pain ---------- */
+    function upcomingAppointments() {
+        var today = new Date(); today.setHours(0, 0, 0, 0);
+        return list("healthBridgeAppointments").filter(function (a) {
+            var t = ts(a.date);
+            return t && t >= today.getTime();
+        }).sort(function (x, y) { return ts(x.date) - ts(y.date); });
+    }
+
+    function updateSide(assessments) {
+        var next = upcomingAppointments()[0];
+        var nextEl = document.getElementById("hbdNextAppt");
+        nextEl.textContent = next
+            ? new Date(next.date).toLocaleDateString(LOC(), { day: "numeric", month: "short" }) + (next.time ? " · " + next.time : "")
+            : tr("None booked");
+
+        var withPain = assessments.filter(function (a) { return typeof a.pain_level === "number"; })
+            .sort(function (x, y) { return ts(y.date) - ts(x.date); })[0];
+        document.getElementById("hbdLastPain").textContent = withPain ? withPain.pain_level + " / 10" : "—";
+    }
+
+    /* ---------- recent activity ---------- */
+    function displayRecentActivities() {
+        var container = document.getElementById("recentActivities");
+        var activities = hbGetActivities();
+
+        container.innerHTML = "";
+
+        if (activities.length === 0) {
+            container.innerHTML =
+                '<div class="activity-empty"><div>◷</div><strong>' + tr("No recent activity") + '</strong>' +
+                '<small>' + tr("Start using MediMind AI to see your activity.") + '</small></div>';
+            return;
+        }
+
+        activities.slice(0, 5).forEach(function (a) { container.appendChild(hbBuildActivityItem(a)); });
+    }
+
+    /* ---------- main ---------- */
+    function updateDashboard() {
+        var records = list("healthBridgeHistory");
+        var assessments = list("healthBridgeAssessments");
+        var activities = hbGetActivities();
+
+        document.getElementById("healthRecordsCount").textContent = pad(records.length);
+        document.getElementById("aiAssessmentsCount").textContent = pad(assessments.length);
+        document.getElementById("healthActivityCount").textContent = pad(activities.length);
+
+        var sr = lastSevenDays(records, function (r) { return r.date; });
+        var sa = lastSevenDays(assessments, function (a) { return a.date; });
+        var sc = lastSevenDays(activities, function (a) { return a.date; });
+
+        drawSpark("sparkRecords", sr, "#1d9a68");
+        drawSpark("sparkAssess", sa, "#4f7fd9");
+        drawSpark("sparkActivity", sc, "#e08a1e");
+
+        document.getElementById("recordsSub").innerHTML = "<em>" + trendText(sr) + "</em>";
+        document.getElementById("assessSub").innerHTML = "<em>" + trendText(sa) + "</em>";
+        document.getElementById("activitySub").innerHTML = "<em>" + trendText(sc) + "</em>";
+
+        updateWelcome(records, assessments);
+        drawChart(records, assessments);
+        updateProfile();
+        updateSide(assessments);
+        displayRecentActivities();
+    }
+
+    updateDashboard();
+
+    window.addEventListener("storage", function (event) {
+        var keys = ["healthBridgeHistory", "healthBridgeAssessments", "healthBridgeActivities",
+                    "healthBridgeProfile", "healthBridgeAppointments"];
+        if (!event.key || keys.indexOf(event.key) !== -1) updateDashboard();
+    });
+    window.addEventListener("pageshow", updateDashboard);
+    window.addEventListener("resize", function () { drawChart(list("healthBridgeHistory"), list("healthBridgeAssessments")); });
+
+    setInterval(displayRecentActivities, 60000);
+})();
+</script>
+
+</body>
+</html>

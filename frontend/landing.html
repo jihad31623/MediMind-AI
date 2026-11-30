@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediMind AI | Your Health Companion</title>
+<style>
+:root{
+    --g1:#13b58c; --g2:#0c9a76; --g3:#087f5b; --g4:#066447; --deep:#06332a;
+    --mint:#4be0a3; --ink:#12281f; --mut:#62786d; --line:#e3ece7; --soft:#f2f7f4; --bg:#f4f8f6; --white:#fff;
+    --shadow:0 18px 50px rgba(6,51,42,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+svg{display:block}
+
+/* ===== NAV ===== */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;height:68px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 clamp(16px,4vw,56px);color:#fff;transition:background .25s,box-shadow .25s,color .25s}
+.nav.scrolled{background:rgba(255,255,255,.94);color:var(--ink);box-shadow:0 6px 24px rgba(6,51,42,.10);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;letter-spacing:-.4px}
+.brand i{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#fff;color:var(--g3);font-style:normal}
+.nav.scrolled .brand i{background:linear-gradient(135deg,var(--g1),var(--g3));color:#fff}
+.brand i svg{width:20px;height:20px}
+.brand span{font-weight:400}
+.links{display:flex;align-items:center;gap:6px}
+.links a{padding:9px 14px;border-radius:999px;font-size:14.5px;font-weight:600;opacity:.95;transition:background .2s}
+.links a:hover{background:rgba(255,255,255,.16)}
+.nav.scrolled .links a:hover{background:var(--soft)}
+.links a.cta{background:#fff;color:var(--g3);margin-left:6px;font-weight:700}
+.nav.scrolled .links a.cta{background:var(--g3);color:#fff}
+.links a.on{background:rgba(255,255,255,.2)}
+.nav.scrolled .links a.on{background:var(--soft);color:var(--g3)}
+.burger{display:none;width:42px;height:42px;border:0;border-radius:12px;background:rgba(255,255,255,.18);color:inherit;place-items:center}
+.nav.scrolled .burger{background:var(--soft)}
+.burger svg{width:22px;height:22px;margin:auto}
+
+/* ===== HERO ===== */
+.hero{position:relative;min-height:100vh;padding:104px clamp(16px,4vw,56px) 56px;overflow:hidden;color:#fff;
+    background:linear-gradient(135deg,var(--g1) 0%,#0fa380 55%,var(--g2) 100%)}
+.ring{position:absolute;border-radius:50%;pointer-events:none}
+.ring.a{width:1100px;height:1100px;right:-300px;top:-180px;background:rgba(6,100,71,.30)}
+.ring.b{width:760px;height:760px;right:-120px;top:-60px;background:rgba(6,100,71,.34)}
+.ring.c{width:420px;height:420px;right:60px;top:60px;background:rgba(6,51,42,.30)}
+.ring.d{width:900px;height:900px;left:-380px;bottom:-560px;background:rgba(255,255,255,.12)}
+.hero-grid{position:relative;z-index:2;max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,72px);align-items:center;min-height:calc(100vh - 170px)}
+
+/* slider */
+.slider{position:relative;min-width:0}
+.viewport{position:relative;min-height:280px}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateX(34px);transition:opacity .6s ease,transform .6s ease,visibility .6s}
+.slide.on{opacity:1;visibility:visible;transform:none;position:relative}
+.slide.out{transform:translateX(-34px)}
+.kicker{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-size:12px;font-weight:700;letter-spacing:.6px}
+.slide h1{font-size:clamp(34px,4.8vw,62px);line-height:1.06;letter-spacing:-1.5px;font-weight:800}
+.slide p{margin-top:14px;max-width:560px;font-size:17px;color:rgba(255,255,255,.92)}
+.learn{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:12px 24px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;font-size:14.5px;font-weight:700;transition:background .2s,color .2s}
+.learn:hover{background:#fff;color:var(--g3)}
+.learn svg{width:16px;height:16px}
+.controls{display:flex;align-items:center;gap:16px;margin-top:30px}
+.dots{display:flex;gap:9px}
+.dot{width:13px;height:13px;border-radius:50%;border:2px solid #fff;background:transparent;padding:0;transition:width .3s,background .3s}
+.dot.on{background:#fff;width:30px;border-radius:99px}
+
+/* auth card */
+.card{background:#fff;color:var(--ink);border-radius:30px;padding:30px 28px 26px;box-shadow:var(--shadow);max-width:420px;width:100%;margin-left:auto}
+.card h3{text-align:center;font-size:13px;letter-spacing:2px;font-weight:800;color:var(--ink)}
+.card h3::after{content:"";display:block;width:34px;height:2px;margin:7px auto 0;background:var(--g3)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:20px 0 6px;padding:4px;border-radius:14px;background:var(--soft)}
+.tab{padding:10px;border:0;border-radius:11px;background:transparent;color:var(--mut);font-size:14px;font-weight:700}
+.tab.on{background:#fff;color:var(--g3);box-shadow:0 2px 8px rgba(6,51,42,.10)}
+.sub{margin:14px 0 4px;text-align:center;font-size:13px;color:var(--mut)}
+.field{position:relative;margin-top:16px}
+.field>svg{position:absolute;left:2px;top:13px;width:22px;height:22px;color:var(--ink)}
+.field input{width:100%;padding:12px 38px 10px 36px;border:0;border-bottom:1.5px solid #b9c9c0;border-radius:0;background:transparent;font-size:15px;color:var(--ink);font-family:inherit;outline:none;transition:border-color .2s}
+.field input:focus{border-bottom-color:var(--g3)}
+.field label{display:block;position:absolute;left:36px;top:-8px;font-size:9.5px;font-weight:700;letter-spacing:.8px;color:#6d8176;text-transform:uppercase}
+.eye{position:absolute;right:0;top:9px;width:30px;height:30px;border:0;background:transparent;color:var(--mut);display:grid;place-items:center}
+.eye svg{width:19px;height:19px}
+.err{display:none;margin-top:14px;padding:10px 12px;border-radius:12px;background:#fdecea;color:#b3261e;font-size:13px;font-weight:600}
+.err.show{display:block}
+.err.ok{background:#e4f6ec;color:#0b6b46}
+.submit{width:100%;margin-top:22px;padding:14px;border:0;border-radius:6px;background:var(--g1);color:#fff;font-size:15px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;transition:filter .2s,transform .1s}
+.submit:hover{filter:brightness(.95)}
+.submit:active{transform:translateY(1px)}
+.submit[disabled]{opacity:.65;cursor:wait}
+.switch{margin-top:14px;text-align:center;font-size:13px;color:var(--mut)}
+.switch button{border:0;background:none;color:var(--g3);font-weight:700;font-size:13px;text-decoration:underline}
+.welcome{text-align:center;padding:10px 0 4px}
+.welcome .ava{width:64px;height:64px;margin:14px auto 12px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--g1),var(--g3));color:#fff;font-size:26px;font-weight:800}
+.welcome h4{font-size:20px;letter-spacing:-.4px}
+.welcome p{margin:4px 0 18px;font-size:13.5px;color:var(--mut)}
+.welcome .submit{display:block;text-align:center;margin-top:10px}
+.welcome .ghost{background:var(--soft);color:var(--ink);letter-spacing:.5px}
+
+/* ===== SECTIONS ===== */
+section.block{padding:120px clamp(16px,4vw,56px) 84px;min-height:calc(100vh - 140px)}
+.view{display:none}
+.view.active{display:block;animation:viewIn .45s ease}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.wrap{max-width:1180px;margin:0 auto}
+.eyebrow{display:inline-block;padding:5px 13px;border-radius:999px;background:#dff3e9;color:var(--g3);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.sec-title{margin-top:12px;font-size:clamp(28px,3.4vw,40px);letter-spacing:-1.1px;line-height:1.12;font-weight:800;color:var(--deep)}
+.sec-lead{margin-top:12px;max-width:680px;font-size:16.5px;color:var(--mut)}
+.center{text-align:center}.center .sec-lead{margin-left:auto;margin-right:auto}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;margin-top:38px;align-items:stretch}
+.panel{background:#fff;border:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:0 10px 30px rgba(6,51,42,.06)}
+.panel h3{font-size:19px;letter-spacing:-.3px;color:var(--deep);margin-bottom:10px}
+.panel p{color:var(--mut);font-size:15px;margin-top:8px}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.val{padding:16px;border-radius:18px;background:var(--soft)}
+.val b{display:block;font-size:14px;color:var(--deep)}
+.val span{font-size:12.5px;color:var(--mut)}
+.steps{display:grid;gap:14px;margin-top:6px}
+.step{display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:18px;background:var(--soft)}
+.step i{flex-shrink:0;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--g3);color:#fff;font-style:normal;font-weight:800}
+.step b{display:block;font-size:14.5px;color:var(--deep)}
+.step span{font-size:13px;color:var(--mut)}
+.note{margin-top:22px;padding:14px 18px;border-radius:16px;background:#fff8e6;border:1px solid #f4e2ad;color:#7a5a12;font-size:13.5px}
+
+/* services */
+.services{background:#fff}
+body.v-services{background:#fff}
+.srv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:38px}
+.srv{display:flex;flex-direction:column;padding:26px;border-radius:26px;background:var(--bg);border:1px solid var(--line);transition:transform .2s,box-shadow .2s,border-color .2s}
+.srv:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(6,51,42,.10);border-color:var(--g1)}
+.srv .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;margin-bottom:16px}
+.srv .ic svg{width:25px;height:25px}
+.srv h3{font-size:18px;letter-spacing:-.3px;color:var(--deep)}
+.srv p{margin-top:7px;font-size:14px;color:var(--mut);flex:1}
+.srv .go{margin-top:16px;font-size:13.5px;font-weight:800;color:var(--g3)}
+.c1{background:linear-gradient(135deg,#34c58a,#1d8a5c)}.c2{background:linear-gradient(135deg,#5aa7e8,#3a6fcf)}
+.c3{background:linear-gradient(135deg,#f6b94e,#e08a1e)}.c4{background:linear-gradient(135deg,#8b7be0,#6a4fc9)}
+.c5{background:linear-gradient(135deg,#f08a9a,#d4506a)}.c6{background:linear-gradient(135deg,#37c7c0,#139a9a)}
+
+/* insights */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chip{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--mut);font-size:13.5px;font-weight:700;transition:all .2s}
+.chip:hover{border-color:var(--g1);color:var(--g3)}
+.chip.on{background:var(--g3);color:#fff;border-color:var(--g3)}
+.ins-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:22px}
+.ins{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#fff;border:1px solid var(--line);text-align:left;padding:0;transition:transform .2s,box-shadow .2s}
+.ins:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(6,51,42,.12)}
+.ins .top{height:118px;display:grid;place-items:center;color:#fff}
+.ins .top svg{width:52px;height:52px}
+.ins .body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.ins small{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--g3)}
+.ins h4{margin-top:5px;font-size:16px;letter-spacing:-.3px;color:var(--deep);line-height:1.25}
+.ins p{margin-top:6px;font-size:13px;color:var(--mut);flex:1}
+.ins span.rd{margin-top:12px;font-size:13px;font-weight:800;color:var(--g3)}
+.ins.hide{display:none}
+
+/* footer */
+footer{background:var(--deep);color:#b9d6c8;padding:44px clamp(16px,4vw,56px) 26px}
+.f-grid{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between}
+.f-grid b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+.f-grid a{display:block;margin:6px 0;font-size:14px}
+.f-grid a:hover{color:#fff}
+.f-grid p{max-width:360px;font-size:13.5px}
+.copy{max-width:1180px;margin:26px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+/* ===== MODAL ===== */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(6,30,24,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.modal.open{display:flex}
+.sheet{width:100%;max-width:780px;max-height:calc(100vh - 40px);display:flex;flex-direction:column;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.sheet-h{display:flex;align-items:center;gap:14px;padding:20px 24px;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g3))}
+.sheet-h .big{width:48px;height:48px;border-radius:15px;background:rgba(255,255,255,.2);display:grid;place-items:center;flex-shrink:0}
+.sheet-h .big svg{width:26px;height:26px}
+.sheet-h small{display:block;font-size:11px;font-weight:700;letter-spacing:.8px;opacity:.85;text-transform:uppercase}
+.sheet-h h2{font-size:21px;letter-spacing:-.4px;line-height:1.2}
+.x{margin-left:auto;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;display:grid;place-items:center;flex-shrink:0}
+.x:hover{background:rgba(255,255,255,.34)}
+.x svg{width:18px;height:18px}
+.mtabs{display:flex;gap:6px;padding:12px 18px;overflow-x:auto;border-bottom:1px solid var(--line);background:#fafcfb}
+.mtab{flex-shrink:0;padding:9px 16px;border:0;border-radius:999px;background:transparent;color:var(--mut);font-size:13.5px;font-weight:700;white-space:nowrap}
+.mtab.on{background:var(--g3);color:#fff}
+.mbody{padding:22px 26px 26px;overflow-y:auto}
+.mbody h3{font-size:17px;color:var(--deep);margin-bottom:10px}
+.mbody p{font-size:15px;color:#3f5549}
+.mbody ul{list-style:none;display:grid;gap:9px}
+.mbody li{display:flex;gap:10px;font-size:14.5px;color:#3f5549}
+.mbody li::before{content:"";flex-shrink:0;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--g1)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two>div{padding:16px;border-radius:18px}
+.two .do{background:#e8f7ef}.two .dont{background:#fdeeee}
+.two .dont li::before{background:#e0525c}
+.two h3{display:flex;align-items:center;gap:8px;font-size:15px}
+.two .do h3{color:#0b6b46}.two .dont h3{color:#b3261e}
+.mfoot{padding:14px 26px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut);background:#fafcfb}
+
+/* ===== TOAST ===== */
+.toast{position:fixed;left:50%;bottom:26px;z-index:120;transform:translate(-50%,30px);opacity:0;padding:12px 20px;border-radius:999px;background:var(--deep);color:#fff;font-size:14px;font-weight:600;box-shadow:var(--shadow);transition:all .3s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:1060px){
+    .ins-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .srv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:980px){
+    .hero{min-height:0}
+    .hero-grid{grid-template-columns:1fr;min-height:0;gap:40px}
+    .card{margin:0 auto}
+    .about-grid{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+    .burger{display:grid}
+    .links{position:fixed;top:68px;left:12px;right:12px;flex-direction:column;align-items:stretch;gap:2px;padding:10px;border-radius:22px;
+        background:#fff;color:var(--ink);box-shadow:var(--shadow);display:none}
+    .links.open{display:flex}
+    .links a{padding:13px 16px;border-radius:14px}
+    .links a:hover{background:var(--soft)}
+    .links a.cta{margin:6px 0 0;background:var(--g3);color:#fff;text-align:center}
+    .links a.on{background:var(--soft);color:var(--g3)}
+}
+@media (max-width:640px){
+    .srv-grid,.ins-grid,.vals,.two{grid-template-columns:1fr}
+    section.block{padding:60px 16px}
+    .card{padding:26px 20px 22px;border-radius:26px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+    <a href="#home" class="brand"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i>MEDI<span>MIND</span></a>
+    <nav class="links" id="links" aria-label="Main">
+        <a href="#home" data-s="home">Home</a>
+        <a href="#about" data-s="about">About</a>
+        <a href="#services" data-s="services">Services</a>
+        <a href="#insights" data-s="insights">Health Insights</a>
+        <a href="#auth" class="cta" id="navAuth">Login / Register</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+
+<!-- ============ HOME / HERO ============ -->
+<section class="hero view active" id="home">
+    <span class="ring a"></span><span class="ring b"></span><span class="ring c"></span><span class="ring d"></span>
+
+    <div class="hero-grid">
+        <!-- Health tips slider -->
+        <div class="slider" id="slider" aria-roledescription="carousel" aria-label="Health tips">
+            <div class="viewport" id="viewport"></div>
+            <div class="controls">
+                <div class="dots" id="dots"></div>
+            </div>
+        </div>
+
+        <!-- Login / Register -->
+        <div class="card" id="auth">
+            <h3>MEDIMIND AI</h3>
+            <div id="authForms">
+                <div class="tabs" role="tablist">
+                    <button class="tab on" id="tabLogin" type="button">Login</button>
+                    <button class="tab" id="tabRegister" type="button">Register</button>
+                </div>
+                <p class="sub" id="authSub">Welcome back! Log in to your health space.</p>
+
+                <form id="loginForm" novalidate>
+                    <div class="field">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>
+                        <label for="lEmail">Email</label>
+                        <input id="lEmail" type="email" autocomplete="email" placeholder="you@example.com">
+                    </div>
+                    <div class="field">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3M10.5 15.5h3"/></svg>
+                        <label for="lPass">Password</label>
+                        <input id="lPass" type="password" autocomplete="current-password" placeholder="Your password">
+                        <button type="button" class="eye" data-eye="lPass" aria-label="Show password"></button>
+                    </div>
+                    <div class="err" id="lErr" role="alert"></div>
+                    <button class="submit" type="submit" id="lBtn">Login</button>
+                    <p class="switch">New here? <button type="button" data-go="register">Create an account</button></p>
+                </form>
+
+                <form id="registerForm" novalidate hidden>
+                    <div class="field">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+                        <label for="rName">Full name</label>
+                        <input id="rName" type="text" autocomplete="name" placeholder="Your name">
+                    </div>
+                    <div class="field">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>
+                        <label for="rEmail">Email</label>
+                        <input id="rEmail" type="email" autocomplete="email" placeholder="you@example.com">
+                    </div>
+                    <div class="field">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3M10.5 15.5h3"/></svg>
+                        <label for="rPass">Password</label>
+                        <input id="rPass" type="password" autocomplete="new-password" placeholder="At least 6 characters">
+                        <button type="button" class="eye" data-eye="rPass" aria-label="Show password"></button>
+                    </div>
+                    <div class="err" id="rErr" role="alert"></div>
+                    <button class="submit" type="submit" id="rBtn">Create account</button>
+                    <p class="switch">Already registered? <button type="button" data-go="login">Login</button></p>
+                </form>
+            </div>
+
+            <div class="welcome" id="authWelcome" hidden>
+                <div class="ava" id="wAva">J</div>
+                <h4 id="wName">Welcome back!</h4>
+                <p id="wMail"></p>
+                <a class="submit" href="index.html">Go to Dashboard</a>
+                <a class="submit ghost" href="#" id="wLogout">Log out</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="block view" id="about">
+    <div class="wrap">
+        <span class="eyebrow">About MediMind AI</span>
+        <h2 class="sec-title">A friendly bridge between you and better health information.</h2>
+        <p class="sec-lead">MediMind AI is an educational healthcare platform that helps people understand symptoms, learn about common diseases and keep their health records in one place, in both Bangla and English.</p>
+
+        <div class="about-grid">
+            <div class="panel">
+                <h3>Our mission</h3>
+                <p>Many people search for health information when they are worried and end up confused. We want to make clear, trustworthy and easy-to-read guidance available to everyone, so that a person can understand what may be happening and know when to talk to a doctor.</p>
+                <p>The platform combines a disease library, a symptom checker, an AI assistant, a personal medical history and appointment planning in one simple dashboard.</p>
+                <div class="vals">
+                    <div class="val"><b>Bangla + English</b><span>Use the whole platform in your own language.</span></div>
+                    <div class="val"><b>Easy to use</b><span>Clean design that works on phone, tablet and desktop.</span></div>
+                    <div class="val"><b>Your records</b><span>Medical history, assessments and appointments in one place.</span></div>
+                </div>
+                <div class="note"><b>Important:</b> MediMind AI gives educational information only. It is not a medical diagnosis and does not replace a qualified doctor. In an emergency, contact your local emergency service right away.</div>
+            </div>
+            <div class="panel">
+                <h3>How it works</h3>
+                <div class="steps">
+                    <div class="step"><i>1</i><div><b>Create your free account</b><span>Register with your name, email and a password.</span></div></div>
+                    <div class="step"><i>2</i><div><b>Describe how you feel</b><span>Use the symptom checker or AI diagnosis and set your pain level.</span></div></div>
+                    <div class="step"><i>3</i><div><b>Learn and track</b><span>Read about possible conditions, save records and plan appointments.</span></div></div>
+                    <div class="step"><i>4</i><div><b>Talk to a professional</b><span>Take your saved history to a doctor for proper advice.</span></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="block services view" id="services">
+    <div class="wrap">
+        <div class="center">
+            <span class="eyebrow">Services &amp; Features</span>
+            <h2 class="sec-title">Everything you need for your health journey</h2>
+            <p class="sec-lead">Six AI-powered tools inside one dashboard. Log in to start using them.</p>
+        </div>
+        <div class="srv-grid">
+            <a class="srv" href="diagnosis.html"><span class="ic c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+                <h3>AI Diagnosis</h3><p>Describe your symptoms and pain level and get possible matching conditions, with causes and prevention tips.</p><span class="go">Open tool →</span></a>
+            <a class="srv" href="symptoms.html"><span class="ic c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4h6v3H9z"/><path d="m9 14 2 2 4-4"/></svg></span>
+                <h3>Symptom Checker</h3><p>Pick the symptoms you have from a list and review them clearly before you decide what to do next.</p><span class="go">Open tool →</span></a>
+            <a class="srv" href="diseases.html"><span class="ic c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2.5Z"/><path d="M6 17h14M9 7h6"/></svg></span>
+                <h3>Disease Library</h3><p>Search common diseases and read their symptoms, causes and prevention in simple language.</p><span class="go">Open library →</span></a>
+            <a class="srv" href="chatbot.html"><span class="ic c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M9 11h6M9 14h4"/></svg></span>
+                <h3>AI Health Assistant</h3><p>Ask health questions in Bangla, Banglish or English and get helpful, easy-to-understand answers.</p><span class="go">Chat now →</span></a>
+            <a class="srv" href="history.html"><span class="ic c5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                <h3>Medical History</h3><p>Save conditions, symptoms and medicines. Your Health History body map shows where your records are.</p><span class="go">Open history →</span></a>
+            <a class="srv" href="appointments.html"><span class="ic c6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></span>
+                <h3>Appointments</h3><p>Plan doctor visits with date, time and reason, and see your next appointment on the dashboard.</p><span class="go">Open planner →</span></a>
+        </div>
+    </div>
+</section>
+
+<!-- ============ HEALTH INSIGHTS ============ -->
+<section class="block view" id="insights">
+    <div class="wrap">
+        <span class="eyebrow">Health Insights</span>
+        <h2 class="sec-title">Articles and tips for a healthier life</h2>
+        <p class="sec-lead">Nutrition, fitness, mental wellbeing and disease prevention. Tap any card to read the full guide.</p>
+        <div class="chips" id="chips">
+            <button class="chip on" data-cat="all">All</button>
+            <button class="chip" data-cat="Nutrition">Nutrition</button>
+            <button class="chip" data-cat="Fitness">Fitness</button>
+            <button class="chip" data-cat="Mind &amp; Sleep">Mind &amp; Sleep</button>
+            <button class="chip" data-cat="Prevention">Disease Prevention</button>
+        </div>
+        <div class="ins-grid" id="insGrid"></div>
+    </div>
+</section>
+
+<footer>
+    <div class="f-grid">
+        <div><b>MediMind AI</b><p>Your health companion for symptom information, medical history and appointments. Educational use only.</p></div>
+        <div><b>Explore</b><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#insights">Health Insights</a></div>
+        <div><b>Account</b><a href="#auth" data-go="login">Login</a><a href="#auth" data-go="register">Register</a></div>
+    </div>
+    <div class="copy"><span>MEDIMIND AI © 2026</span><span>Medical information is educational, not a confirmed diagnosis.</span></div>
+</footer>
+
+<!-- ============ MODAL ============ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="sheet">
+        <div class="sheet-h">
+            <span class="big" id="mIcon"></span>
+            <div><small id="mCat"></small><h2 id="mTitle"></h2></div>
+            <button class="x" id="mClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <div class="mtabs" id="mTabs" role="tablist"></div>
+        <div class="mbody" id="mBody"></div>
+        <div class="mfoot">Educational information only. It does not replace advice from a doctor or other qualified health professional.</div>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+    "use strict";
+
+    var API = "http://127.0.0.1:5000";
+    var $ = function (id) { return document.getElementById(id); };
+
+    /* ================================================================
+       TOPIC DATA
+       ================================================================ */
+    var ICON = {
+        food: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2-3-7-2-7 3 0 5 4 10 7 10s7-5 7-10c0-5-5-6-7-3Z"/><path d="M12 7c0-2 1-4 3-5"/></svg>',
+        run: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>',
+        moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>',
+        shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6Z"/><path d="M12 9v6M9 12h6"/></svg>',
+        drop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/></svg>',
+        heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20S4 14.5 4 9a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 5.500-8 11-8 11Z"/></svg>',
+        leaf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15"/><path d="M5 19c3-4 6-6 9-8"/></svg>',
+        vax: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4M16 4l4 4-9 9-4 1 1-4Z"/><path d="m5 19 2-2M3 21l2-2"/></svg>'
+    };
+
+    var TOPICS = [
+        {
+            id: "nutrition", cat: "Nutrition", icon: "food", color: "linear-gradient(135deg,#34c58a,#1d8a5c)",
+            title: "Healthy Food & Nutrition",
+            short: "Fill half your plate with vegetables and fruit, choose whole grains and drink enough water every day.",
+            overview: [
+                "Good nutrition means eating a variety of foods that give your body the energy, vitamins and minerals it needs. A balanced plate supports growth, healing, a strong immune system and a healthy weight.",
+                "You do not need an expensive or perfect diet. Simple, mostly home-cooked meals built around vegetables, fruit, whole grains, pulses, fish, eggs and milk already cover most of what the body needs."
+            ],
+            benefits: [
+                "Lowers the risk of heart disease, type 2 diabetes and some cancers",
+                "Helps you keep a healthy body weight",
+                "Strengthens your immune system so you fight infections better",
+                "Gives steady energy and better concentration through the day",
+                "Supports healthy bones, skin, eyes and digestion"
+            ],
+            dos: [
+                "Fill about half of your plate with vegetables and fruit",
+                "Choose whole grains such as brown rice, oats and whole-wheat roti",
+                "Eat protein every day: fish, eggs, lentils, beans, chicken or milk",
+                "Drink water through the day, around 6 to 8 glasses for most adults",
+                "Eat regular meals and keep portions moderate"
+            ],
+            donts: [
+                "Sugary drinks, sweets and too many packaged snacks",
+                "Deep-fried and heavily processed foods every day",
+                "Too much salt. Try to stay under about 5 g (one teaspoon) a day",
+                "Skipping breakfast, then overeating late at night",
+                "Crash diets that cut out whole food groups"
+            ],
+            advice: [
+                "Plan your meals for the week so healthy food is easy to choose",
+                "Pick local, seasonal vegetables and fruit. They are fresher and cheaper",
+                "Cook with less oil. Boil, steam, grill or bake more often",
+                "Read food labels for sugar, salt and fat",
+                "If you have diabetes, kidney disease or a food allergy, ask a doctor or dietitian for a personal plan"
+            ]
+        },
+        {
+            id: "fitness", cat: "Fitness", icon: "run", color: "linear-gradient(135deg,#5aa7e8,#3a6fcf)",
+            title: "Daily Exercise & Fitness",
+            short: "Move your body for at least 30 minutes on most days. Even a brisk walk makes a real difference.",
+            overview: [
+                "Regular physical activity is one of the best things you can do for your health. Health guidelines suggest that adults aim for about 150 minutes of moderate activity each week, plus muscle-strengthening exercises on two days.",
+                "Moderate activity means your heart beats faster and you breathe harder, but you can still talk. Brisk walking, cycling, swimming and household chores like sweeping all count."
+            ],
+            benefits: [
+                "Strengthens the heart and lungs and helps control blood pressure",
+                "Helps control weight and blood sugar",
+                "Builds stronger muscles and bones and improves balance",
+                "Improves mood, reduces stress and helps you sleep better",
+                "Gives you more energy for daily life"
+            ],
+            dos: [
+                "Start slowly and increase time and effort step by step",
+                "Warm up for 5 minutes and stretch after exercise",
+                "Aim for a 30-minute brisk walk on most days of the week",
+                "Add strength work like squats or push-ups twice a week",
+                "Drink water and wear comfortable shoes"
+            ],
+            donts: [
+                "Starting with very hard exercise after a long break",
+                "Skipping warm-up and cool-down",
+                "Exercising through sharp pain, chest pain, dizziness or fainting. Stop and get medical help",
+                "Sitting for hours without a break",
+                "Exercising right after a heavy meal"
+            ],
+            advice: [
+                "Break it up. Three 10-minute walks are as useful as one 30-minute walk",
+                "Use stairs, walk while on phone calls and stand up every hour",
+                "Choose an activity you enjoy so you stay consistent",
+                "Exercise with a friend or family member for motivation",
+                "Talk to a doctor first if you have heart disease, are pregnant, are older, or have joint problems"
+            ]
+        },
+        {
+            id: "sleep", cat: "Mind & Sleep", icon: "moon", color: "linear-gradient(135deg,#8b7be0,#6a4fc9)",
+            title: "Sleep & Mental Health",
+            short: "Most adults need 7 to 9 hours of sleep. Rest, calm habits and talking to someone protect your mind.",
+            overview: [
+                "Sleep and mental health are closely connected. Poor sleep can make stress, anxiety and low mood worse, and stress can in turn make it harder to sleep.",
+                "Most adults need about 7 to 9 hours of sleep each night. Looking after your mind also means taking breaks, staying connected with people and asking for help when you need it."
+            ],
+            benefits: [
+                "Better memory, focus and decision making",
+                "A stronger immune system and faster recovery from illness",
+                "Lower risk of heart disease, diabetes and weight gain",
+                "More stable mood and a better ability to handle stress",
+                "More energy and better performance at study and work"
+            ],
+            dos: [
+                "Go to bed and wake up at about the same time every day",
+                "Keep your room dark, quiet and cool",
+                "Switch off phones and screens about an hour before bed",
+                "Get daylight and some physical activity during the day",
+                "Talk to a trusted friend or family member when you feel low"
+            ],
+            donts: [
+                "Coffee, tea or energy drinks late in the afternoon or evening",
+                "Heavy meals close to bedtime",
+                "Scrolling bad news or social media in bed",
+                "Staying isolated for long periods",
+                "Using alcohol or sleeping pills to cope without medical advice"
+            ],
+            advice: [
+                "Try slow breathing for 5 minutes: breathe in for 4 seconds, out for 6 seconds",
+                "Write down worries or tomorrow's tasks before bed to clear your mind",
+                "Take short breaks from study or work and spend time outdoors",
+                "See a doctor if poor sleep lasts for weeks or low mood stays for more than two weeks",
+                "If you ever think about harming yourself, contact a doctor, a trusted person or a local emergency or mental health helpline immediately"
+            ]
+        },
+        {
+            id: "hygiene", cat: "Prevention", icon: "shield", color: "linear-gradient(135deg,#37c7c0,#139a9a)",
+            title: "Personal Hygiene & Disease Prevention",
+            short: "Wash hands with soap, drink safe water and keep vaccinations up to date to prevent many common illnesses.",
+            overview: [
+                "Many common illnesses such as diarrhoea, colds, flu and skin infections spread through dirty hands, unsafe water and unclean surroundings. Simple hygiene habits stop a large part of them.",
+                "Prevention also includes vaccines, regular health check-ups, clean surroundings and acting early when symptoms appear."
+            ],
+            benefits: [
+                "Fewer stomach infections and respiratory infections",
+                "Protection for children, older adults and people with weak immunity",
+                "Lower risk of outbreaks in your family and community",
+                "Fewer sick days and lower medical costs",
+                "Better skin, dental and general health"
+            ],
+            dos: [
+                "Wash hands with soap and water for at least 20 seconds before eating or cooking and after using the toilet",
+                "Drink boiled or filtered water and keep food covered",
+                "Cover your mouth and nose when you cough or sneeze",
+                "Keep vaccinations up to date for you and your children",
+                "Empty standing water around the home to reduce mosquitoes and use a mosquito net"
+            ],
+            donts: [
+                "Sharing towels, razors, toothbrushes or other personal items",
+                "Eating raw, uncovered or poorly stored food",
+                "Touching your eyes, nose and mouth with unwashed hands",
+                "Taking antibiotics without a doctor's prescription",
+                "Ignoring a fever that lasts more than 2 to 3 days"
+            ],
+            advice: [
+                "Keep soap at every sink and teach children to wash their hands",
+                "Brush your teeth twice a day and clip your nails regularly",
+                "Wash fruits and vegetables before eating",
+                "Have regular check-ups and screenings suggested by your doctor",
+                "Stay home when you are sick and see a doctor early if symptoms get worse"
+            ]
+        },
+        {
+            id: "hydration", cat: "Nutrition", icon: "drop", color: "linear-gradient(135deg,#4cc3e8,#2a8bc4)",
+            title: "Stay Hydrated",
+            short: "Water helps your body regulate temperature, digestion and energy. Sip regularly, especially in hot weather.",
+            overview: [
+                "Your body is about 60% water. You lose water every day through sweat, breathing and urine, and you need to replace it.",
+                "Needs differ by weather, activity and health, but most adults do well with around 6 to 8 glasses of fluids a day."
+            ],
+            benefits: ["Better energy and concentration", "Healthier kidneys and digestion", "Helps control body temperature", "Fewer headaches caused by dehydration"],
+            dos: ["Keep a water bottle with you", "Drink more in hot weather and when exercising", "Eat water-rich foods like cucumber and watermelon", "Use oral rehydration solution during diarrhoea or vomiting"],
+            donts: ["Waiting until you are very thirsty", "Replacing water with sugary soft drinks", "Too much caffeine", "Ignoring dark urine, dizziness or very dry mouth"],
+            advice: ["Pale yellow urine is a good sign", "Set small reminders to drink during the day", "People with kidney or heart disease should ask a doctor how much to drink"]
+        },
+        {
+            id: "heart", cat: "Fitness", icon: "heart", color: "linear-gradient(135deg,#f08a9a,#d4506a)",
+            title: "Heart-Healthy Habits",
+            short: "Control blood pressure, eat less salt, stay active and avoid tobacco to protect your heart for life.",
+            overview: [
+                "Heart disease and stroke are among the leading causes of death worldwide, but many cases can be prevented with healthy daily habits.",
+                "High blood pressure often has no symptoms, so regular checking matters."
+            ],
+            benefits: ["Lower risk of heart attack and stroke", "Better blood pressure and cholesterol", "More stamina for daily life", "Longer, healthier life"],
+            dos: ["Check blood pressure regularly", "Eat vegetables, fruit, whole grains and fish", "Stay active most days", "Keep a healthy weight"],
+            donts: ["Smoking or chewing tobacco", "Too much salt and fried food", "Long periods of sitting", "Ignoring chest pain, breathlessness or a very fast heartbeat"],
+            advice: ["Chest pain that spreads to the arm or jaw, with sweating or breathlessness, is an emergency. Seek help immediately", "Take blood pressure medicine exactly as prescribed", "Know your family history and tell your doctor"]
+        },
+        {
+            id: "stress", cat: "Mind & Sleep", icon: "leaf", color: "linear-gradient(135deg,#7fd08a,#3f9a5a)",
+            title: "Managing Stress",
+            short: "Short daily habits such as breathing, walking and talking to others can lower stress and protect your health.",
+            overview: [
+                "Stress is a normal reaction to pressure, but long-lasting stress can affect sleep, mood, blood pressure and immunity.",
+                "Small, regular habits work better than occasional big efforts."
+            ],
+            benefits: ["Calmer mind and better mood", "Better sleep", "Lower blood pressure", "Better relationships and focus"],
+            dos: ["Take short breaks and breathe slowly", "Go for a walk or stretch", "Keep a simple daily routine", "Talk about your worries with someone you trust"],
+            donts: ["Keeping everything inside", "Using smoking or alcohol to cope", "Overloading your schedule", "Ignoring signs like constant worry, panic or hopelessness"],
+            advice: ["Break big tasks into small steps", "Limit news and social media when you feel overwhelmed", "If stress affects daily life for more than two weeks, see a doctor or counsellor"]
+        },
+        {
+            id: "vaccines", cat: "Prevention", icon: "vax", color: "linear-gradient(135deg,#f6b94e,#e08a1e)",
+            title: "Vaccines & Regular Check-ups",
+            short: "Vaccines and routine health checks catch or prevent illness early, before it becomes serious.",
+            overview: [
+                "Vaccines train your immune system to protect you from serious diseases. Check-ups and screenings can find problems such as high blood pressure, diabetes or some cancers early, when they are easier to treat."
+            ],
+            benefits: ["Protects you and people around you", "Finds problems early", "Lower treatment cost and complications", "Peace of mind"],
+            dos: ["Follow the national child vaccination schedule", "Ask your doctor which adult vaccines you need", "Get blood pressure and blood sugar checked regularly", "Keep your vaccination card safe"],
+            donts: ["Delaying vaccines without medical reason", "Believing unverified rumours about vaccines", "Waiting for pain before seeing a doctor", "Stopping long-term medicines without advice"],
+            advice: ["Use the Appointments page to plan your next check-up", "Save your records in Medical History so your doctor can see them", "Ask your doctor how often you need check-ups for your age and family history"]
+        }
+    ];
+
+    /* slider shows the first four topics */
+    var SLIDES = TOPICS.slice(0, 4);
+
+
+    /* ================================================================
+       SLIDER
+       ================================================================ */
+    var viewport = $("viewport"), dotsBox = $("dots");
+    var current = 0, timer = null, DELAY = 5500, busy = false;
+    var slideEls = [], dotEls = [];
+
+    SLIDES.forEach(function (t, i) {
+        var s = document.createElement("div");
+        s.className = "slide" + (i === 0 ? " on" : "");
+        s.setAttribute("role", "group");
+        s.setAttribute("aria-label", (i + 1) + " of " + SLIDES.length);
+        s.innerHTML =
+            '<span class="kicker">TIP ' + (i + 1) + ' / ' + SLIDES.length + '</span>' +
+            '<h1></h1><p></p>' +
+            '<button class="learn" type="button" data-topic="' + t.id + '">Learn More ' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>';
+        s.querySelector("h1").textContent = t.title;
+        s.querySelector("p").textContent = t.short;
+        viewport.appendChild(s);
+        slideEls.push(s);
+
+        var d = document.createElement("button");
+        d.className = "dot" + (i === 0 ? " on" : "");
+        d.type = "button";
+        d.setAttribute("aria-label", "Go to tip " + (i + 1));
+        d.addEventListener("click", function () { go(i, true); });
+        dotsBox.appendChild(d);
+        dotEls.push(d);
+    });
+
+    /* the viewport needs the tallest slide's height */
+    function fitHeight() {
+        var h = 0;
+        slideEls.forEach(function (s) {
+            var wasOn = s.classList.contains("on");
+            s.style.position = "relative"; s.style.visibility = "hidden"; s.style.opacity = "0";
+            h = Math.max(h, s.offsetHeight);
+            s.style.position = ""; s.style.visibility = ""; s.style.opacity = "";
+            if (wasOn) s.classList.add("on");
+        });
+        viewport.style.minHeight = h + "px";
+    }
+
+    function go(n, manual) {
+        var total = SLIDES.length;
+        n = (n + total) % total;
+        if (n === current || busy) return;
+        busy = true;
+
+        var old = slideEls[current];
+        old.classList.add("out");
+        old.classList.remove("on");
+        slideEls[n].classList.add("on");
+        slideEls[n].classList.remove("out");
+
+        dotEls[current].classList.remove("on");
+        dotEls[n].classList.add("on");
+        current = n;
+
+        setTimeout(function () { old.classList.remove("out"); busy = false; }, 620);
+        if (manual) restart();
+    }
+
+    function start() { stop(); timer = setInterval(function () { go(current + 1); }, DELAY); }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function restart() { start(); }
+
+
+    var sliderBox = $("slider");
+    sliderBox.addEventListener("mouseenter", stop);
+    sliderBox.addEventListener("mouseleave", start);
+    sliderBox.addEventListener("focusin", stop);
+    sliderBox.addEventListener("focusout", start);
+    document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
+
+    /* swipe on touch screens */
+    var tx = null;
+    sliderBox.addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; }, { passive: true });
+    sliderBox.addEventListener("touchend", function (e) {
+        if (tx === null) return;
+        var dx = e.changedTouches[0].clientX - tx;
+        if (Math.abs(dx) > 50) go(current + (dx < 0 ? 1 : -1), true);
+        tx = null;
+    });
+
+    window.addEventListener("resize", fitHeight);
+    window.addEventListener("load", fitHeight);
+    fitHeight();
+    start();
+
+    /* ================================================================
+       INSIGHT CARDS
+       ================================================================ */
+    var grid = $("insGrid");
+    TOPICS.forEach(function (t) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "ins";
+        b.dataset.cat = t.cat;
+        b.dataset.topic = t.id;
+        b.innerHTML = '<div class="top" style="background:' + t.color + '">' + ICON[t.icon] + '</div>' +
+            '<div class="body"><small></small><h4></h4><p></p><span class="rd">Read guide →</span></div>';
+        b.querySelector("small").textContent = t.cat;
+        b.querySelector("h4").textContent = t.title;
+        b.querySelector("p").textContent = t.short;
+        grid.appendChild(b);
+    });
+
+    $("chips").addEventListener("click", function (e) {
+        var chip = e.target.closest(".chip");
+        if (!chip) return;
+        Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (c) { c.classList.toggle("on", c === chip); });
+        var cat = chip.dataset.cat;
+        Array.prototype.forEach.call(grid.children, function (card) {
+            card.classList.toggle("hide", cat !== "all" && card.dataset.cat !== cat);
+        });
+    });
+
+    /* ================================================================
+       LEARN MORE MODAL
+       ================================================================ */
+    var modal = $("modal"), lastFocus = null, activeTopic = null, activeTab = "overview";
+    var TABS = [["overview", "Overview"], ["benefits", "Health Benefits"], ["do", "What to Do & Avoid"], ["advice", "Practical Advice"]];
+
+    function ul(items) {
+        var u = document.createElement("ul");
+        items.forEach(function (x) { var li = document.createElement("li"); li.textContent = x; u.appendChild(li); });
+        return u;
+    }
+
+    function box(cls, title, items) {
+        var d = document.createElement("div");
+        d.className = cls;
+        var h = document.createElement("h3"); h.textContent = title;
+        d.appendChild(h); d.appendChild(ul(items));
+        return d;
+    }
+
+    function drawTab() {
+        var body = $("mBody"), t = activeTopic;
+        body.innerHTML = "";
+        body.scrollTop = 0;
+
+        if (activeTab === "overview") {
+            var h = document.createElement("h3"); h.textContent = "Overview"; body.appendChild(h);
+            t.overview.forEach(function (para, i) {
+                var p = document.createElement("p");
+                p.textContent = para;
+                if (i) p.style.marginTop = "12px";
+                body.appendChild(p);
+            });
+        } else if (activeTab === "benefits") {
+            var h2 = document.createElement("h3"); h2.textContent = "Health Benefits"; body.appendChild(h2);
+            body.appendChild(ul(t.benefits));
+        } else if (activeTab === "do") {
+            var two = document.createElement("div");
+            two.className = "two";
+            two.appendChild(box("do", "✓ What to Do", t.dos));
+            two.appendChild(box("dont", "✕ What to Avoid", t.donts));
+            body.appendChild(two);
+        } else {
+            var h3 = document.createElement("h3"); h3.textContent = "Practical Health Advice"; body.appendChild(h3);
+            body.appendChild(ul(t.advice));
+        }
+
+        Array.prototype.forEach.call($("mTabs").children, function (b) {
+            b.classList.toggle("on", b.dataset.tab === activeTab);
+            b.setAttribute("aria-selected", b.dataset.tab === activeTab ? "true" : "false");
+        });
+    }
+
+    function openTopic(id) {
+        var t = TOPICS.filter(function (x) { return x.id === id; })[0];
+        if (!t) return;
+        activeTopic = t; activeTab = "overview";
+        lastFocus = document.activeElement;
+
+        $("mIcon").innerHTML = ICON[t.icon];
+        $("mCat").textContent = t.cat;
+        $("mTitle").textContent = t.title;
+
+        var tabs = $("mTabs");
+        tabs.innerHTML = "";
+        TABS.forEach(function (x) {
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "mtab"; b.dataset.tab = x[0]; b.textContent = x[1];
+            b.setAttribute("role", "tab");
+            b.addEventListener("click", function () { activeTab = x[0]; drawTab(); });
+            tabs.appendChild(b);
+        });
+
+        drawTab();
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+        $("mClose").focus();
+        stop();
+    }
+
+    function closeModal() {
+        modal.classList.remove("open");
+        document.body.style.overflow = "";
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+        if (currentView === "home") start();
+    }
+
+    document.addEventListener("click", function (e) {
+        var trigger = e.target.closest("[data-topic]");
+        if (trigger) openTopic(trigger.dataset.topic);
+    });
+    $("mClose").addEventListener("click", closeModal);
+    modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+    });
+
+    /* ================================================================
+       NAV (sticky colour change, mobile menu, active link)
+       ================================================================ */
+    var nav = $("nav"), links = $("links");
+    var currentView = "home";
+
+    function onScroll() { nav.classList.toggle("scrolled", window.scrollY > 24 || currentView !== "home"); }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    $("burger").addEventListener("click", function () {
+        links.classList.toggle("open");
+        nav.classList.add("scrolled");
+    });
+
+    /* ---- views: each menu item opens its own section ---- */
+    var VIEWS = ["home", "about", "services", "insights"];
+
+    function showView(name, instant) {
+        if (VIEWS.indexOf(name) === -1) name = "home";
+        currentView = name;
+
+        VIEWS.forEach(function (v) { $(v).classList.toggle("active", v === name); });
+        Array.prototype.forEach.call(links.querySelectorAll("a[data-s]"), function (a) {
+            a.classList.toggle("on", a.dataset.s === name);
+        });
+        document.body.className = "v-" + name;
+
+        window.scrollTo(0, 0);
+        onScroll();
+        links.classList.remove("open");
+
+        if (name === "home") { fitHeight(); start(); } else { stop(); }
+        if (!instant) {
+            var h = "#" + name;
+            if (window.location.hash !== h) history.pushState(null, "", h);
+        }
+    }
+
+    links.addEventListener("click", function (e) {
+        var a = e.target.closest("a[data-s]");
+        if (!a) return;
+        e.preventDefault();
+        showView(a.dataset.s);
+    });
+
+    document.querySelector(".brand").addEventListener("click", function (e) {
+        e.preventDefault();
+        showView("home");
+    });
+
+    document.querySelectorAll("footer a[href^='#']").forEach(function (a) {
+        a.addEventListener("click", function (e) {
+            var target = a.getAttribute("href").slice(1);
+            if (a.hasAttribute("data-go")) return;
+            e.preventDefault();
+            showView(target);
+        });
+    });
+
+    window.addEventListener("popstate", function () {
+        showView((window.location.hash || "#home").slice(1), true);
+    });
+
+    /* ================================================================
+       TOAST
+       ================================================================ */
+    var toastTimer;
+    function toast(msg) {
+        var t = $("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove("show"); }, 3200);
+    }
+
+    /* ================================================================
+       AUTH
+       ================================================================ */
+    var EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    Array.prototype.forEach.call(document.querySelectorAll(".eye"), function (b) {
+        b.innerHTML = EYE;
+        b.addEventListener("click", function () {
+            var input = $(b.dataset.eye);
+            input.type = input.type === "password" ? "text" : "password";
+        });
+    });
+
+    function getToken() { try { return localStorage.getItem("healthBridgeToken") || ""; } catch (e) { return ""; } }
+    function getUser() { try { return JSON.parse(localStorage.getItem("healthBridgeUser") || "null"); } catch (e) { return null; } }
+
+    function showMode(mode) {
+        var isLogin = mode === "login";
+        $("tabLogin").classList.toggle("on", isLogin);
+        $("tabRegister").classList.toggle("on", !isLogin);
+        $("loginForm").hidden = !isLogin;
+        $("registerForm").hidden = isLogin;
+        $("authSub").textContent = isLogin ? "Welcome back! Log in to your health space." : "Create your free MediMind account.";
+        $("lErr").classList.remove("show");
+        $("rErr").classList.remove("show");
+    }
+
+    $("tabLogin").addEventListener("click", function () { showMode("login"); });
+    $("tabRegister").addEventListener("click", function () { showMode("register"); });
+
+    document.addEventListener("click", function (e) {
+        var go = e.target.closest("[data-go]");
+        if (!go) return;
+        showMode(go.dataset.go);
+        if (go.tagName === "A") {
+            e.preventDefault();
+            focusAuth();
+        }
+    });
+
+    function focusAuth() {
+        if (currentView !== "home") showView("home");
+        $("auth").scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(function () {
+            var first = $("loginForm").hidden ? $("rName") : $("lEmail");
+            if (first && !$("authForms").hidden) first.focus({ preventScroll: true });
+        }, 450);
+    }
+
+    $("navAuth").addEventListener("click", function (e) {
+        if (getToken()) return;
+        e.preventDefault();
+        window.location.hash = "";
+        focusAuth();
+    });
+
+    function showError(id, msg, ok) {
+        var el = $(id);
+        el.textContent = msg;
+        el.classList.toggle("ok", !!ok);
+        el.classList.add("show");
+    }
+
+    function nextPage() {
+        var n = "";
+        try { n = sessionStorage.getItem("healthBridgeNext") || ""; sessionStorage.removeItem("healthBridgeNext"); } catch (e) {}
+        return /^[a-z]+\.html$/.test(n) && n !== "landing.html" ? n : "index.html";
+    }
+
+    function seedProfile(user) {
+        try {
+            var p = JSON.parse(localStorage.getItem("healthBridgeProfile") || "{}") || {};
+            if (!p.name) p.name = user.name;
+            if (!p.email) p.email = user.email;
+            localStorage.setItem("healthBridgeProfile", JSON.stringify(p));
+        } catch (e) {}
+    }
+
+    function finishLogin(data) {
+        try {
+            localStorage.setItem("healthBridgeToken", data.token);
+            localStorage.setItem("healthBridgeUser", JSON.stringify(data.user));
+        } catch (e) {
+            toast("Your browser blocked storage, so login cannot be saved.");
+            return;
+        }
+        seedProfile(data.user);
+        toast("Welcome, " + data.user.name.split(" ")[0] + "!");
+        setTimeout(function () { window.location.href = nextPage(); }, 500);
+    }
+
+    function call(path, payload, errId, btn, label) {
+        btn.disabled = true;
+        btn.textContent = "Please wait...";
+
+        return fetch(API + path, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        }).then(function (r) {
+            return r.json().catch(function () { return {}; }).then(function (data) {
+                if (!r.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+                return data;
+            });
+        }).catch(function (err) {
+            var offline = err instanceof TypeError;
+            showError(errId, offline
+                ? "Cannot reach the server. Please start the backend (python server.py) and try again."
+                : err.message);
+            return null;
+        }).then(function (data) {
+            btn.disabled = false;
+            btn.textContent = label;
+            return data;
+        });
+    }
+
+    var EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+    $("loginForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var email = $("lEmail").value.trim(), pass = $("lPass").value;
+        if (!EMAIL.test(email)) return showError("lErr", "Please enter a valid email address.");
+        if (!pass) return showError("lErr", "Please enter your password.");
+        $("lErr").classList.remove("show");
+        call("/api/login", { email: email, password: pass }, "lErr", $("lBtn"), "Login").then(function (d) { if (d) finishLogin(d); });
+    });
+
+    $("registerForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = $("rName").value.trim(), email = $("rEmail").value.trim(), pass = $("rPass").value;
+        if (name.length < 2) return showError("rErr", "Please enter your name.");
+        if (!EMAIL.test(email)) return showError("rErr", "Please enter a valid email address.");
+        if (pass.length < 6) return showError("rErr", "Password must be at least 6 characters.");
+        $("rErr").classList.remove("show");
+        call("/api/register", { name: name, email: email, password: pass }, "rErr", $("rBtn"), "Create account").then(function (d) { if (d) finishLogin(d); });
+    });
+
+    /* already logged in? show the welcome panel instead of the forms */
+    function renderLoggedIn() {
+        var user = getUser();
+        var loggedIn = !!(getToken() && user);
+
+        $("authForms").hidden = loggedIn;
+        $("authWelcome").hidden = !loggedIn;
+        $("navAuth").textContent = loggedIn ? "Dashboard" : "Login / Register";
+        $("navAuth").setAttribute("href", loggedIn ? "index.html" : "#auth");
+
+        if (loggedIn) {
+            $("wAva").textContent = (user.name || "U").charAt(0).toUpperCase();
+            $("wName").textContent = "Welcome, " + (user.name || "").split(" ")[0] + "!";
+            $("wMail").textContent = user.email || "";
+        }
+    }
+
+    $("wLogout").addEventListener("click", function (e) {
+        e.preventDefault();
+        var token = getToken();
+        try {
+            fetch(API + "/api/logout", { method: "POST", headers: { Authorization: "Bearer " + token } }).catch(function () {});
+            localStorage.removeItem("healthBridgeToken");
+            localStorage.removeItem("healthBridgeUser");
+        } catch (err) {}
+        renderLoggedIn();
+        toast("You have been logged out.");
+    });
+
+    renderLoggedIn();
+
+    var initial = (window.location.hash || "#home").slice(1);
+    showView(initial === "auth" ? "home" : initial, true);
+
+    if (/[?&]login=1/.test(window.location.search) && !getToken()) {
+        showMode("login");
+        setTimeout(function () { showError("lErr", "Please log in to continue.", false); }, 100);
+    }
+})();
+</script>
+</body>
+</html>

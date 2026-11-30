@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disease Information - HealthBridge AI</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .disease-page {
+            max-width: 1250px;
+            margin: 0 auto;
+            padding-bottom: 30px;
+        }
+
+        .disease-page .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            margin-bottom: 22px;
+            background: #fff;
+            color: #287747;
+            border: 1px solid #dce9df;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .disease-page .back-button:hover {
+            background: #edf7ef;
+            transform: translateY(-1px);
+        }
+
+        .disease-hero {
+            padding: 30px;
+            margin-bottom: 24px;
+            border-radius: 18px;
+            color: white;
+            background: linear-gradient(120deg, #176b46, #43a66b);
+            box-shadow: 0 10px 25px rgba(30, 110, 70, .13);
+        }
+
+        .disease-hero .eyebrow {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            opacity: .85;
+        }
+
+        .disease-hero h1 {
+            margin: 10px 0;
+            font-size: 30px;
+        }
+
+        .disease-hero p {
+            margin: 0;
+            max-width: 680px;
+            line-height: 1.7;
+            opacity: .93;
+        }
+
+        .disease-library {
+            background: #fff;
+            border: 1px solid #e8eee9;
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 22px;
+            box-shadow: 0 8px 25px rgba(25, 60, 40, .05);
+        }
+
+        .disease-library-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .disease-library-header h2 {
+            margin: 0;
+            color: #244b35;
+        }
+
+        .disease-language {
+            padding: 11px 14px;
+            border: 1px solid #dce7df;
+            border-radius: 10px;
+            background: #fafffb;
+            color: #315b40;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .disease-description {
+            color: #718078;
+            line-height: 1.7;
+        }
+
+        .disease-search {
+            width: 100%;
+            padding: 14px 16px;
+            margin: 15px 0 18px;
+            border: 1px solid #dce7df;
+            border-radius: 11px;
+            background: #fbfdfb;
+            font-size: 15px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .disease-search:focus {
+            border-color: #49a56b;
+            box-shadow: 0 0 0 3px rgba(73, 165, 107, .1);
+        }
+
+        .disease-count {
+            display: inline-block;
+            padding: 8px 13px;
+            margin-bottom: 18px;
+            background: #edf7ef;
+            color: #287747;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .disease-card {
+            border: 1px solid #e5eee7;
+            border-radius: 13px;
+            background: #fff;
+            overflow: hidden;
+            margin-bottom: 13px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .disease-card:hover {
+            border-color: #a9d2b3;
+            box-shadow: 0 5px 15px rgba(35, 100, 55, .06);
+        }
+
+        .disease-card summary {
+            padding: 19px 20px;
+            cursor: pointer;
+            font-weight: 700;
+            color: #287747;
+            font-size: 16px;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .disease-card summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .disease-card summary::after {
+            content: "+";
+            font-size: 23px;
+            color: #398c4b;
+            flex-shrink: 0;
+        }
+
+        .disease-card[open] {
+            border-color: #a9d2b3;
+        }
+
+        .disease-card[open] summary {
+            background: #f2f9f3;
+        }
+
+        .disease-card[open] summary::after {
+            content: "−";
+        }
+
+        .disease-details {
+            padding: 18px 20px 20px;
+            border-top: 1px solid #eaf0eb;
+        }
+
+        .disease-details h4 {
+            margin: 17px 0 7px;
+            color: #287747;
+            font-size: 14px;
+        }
+
+        .disease-details h4:first-child {
+            margin-top: 0;
+        }
+
+        .disease-details p {
+            color: #5e6d63;
+            line-height: 1.75;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .disease-empty {
+            padding: 30px 15px;
+            text-align: center;
+            color: #77847b;
+            background: #f8fbf8;
+            border-radius: 12px;
+        }
+
+        .health-notice {
+            background: #fff;
+            border: 1px solid #f0e6cb;
+            border-left: 4px solid #dda83d;
+            border-radius: 15px;
+            padding: 22px 25px;
+            margin-bottom: 22px;
+        }
+
+        .health-notice h3 {
+            margin-top: 0;
+            color: #76591c;
+        }
+
+        .health-notice p {
+            color: #6e6b60;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 650px) {
+            .disease-page {
+                padding: 0 12px 25px;
+            }
+
+            .disease-hero {
+                padding: 23px 20px;
+            }
+
+            .disease-hero h1 {
+                font-size: 24px;
+            }
+
+            .disease-library {
+                padding: 20px 16px;
+            }
+
+            .disease-card summary {
+                padding: 16px;
+            }
+
+            .disease-details {
+                padding: 16px;
+            }
+        }
+    </style>
+<script src="layout.js"></script>
+</head>
+
+<body>
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="logo">HealthBridge AI</div>
+
+        <p class="menu-label">MAIN MENU</p>
+        <a href="index.html" class="nav-item">Dashboard</a>
+        <a href="diseases.html" class="nav-item active">Disease Information</a>
+        <a href="chatbot.html" class="nav-item">AI Assistant</a>
+
+        <p class="menu-label">PERSONAL</p>
+        <a href="history.html" class="nav-item">Medical History</a>
+        <a href="appointments.html" class="nav-item">Appointments</a>
+        <a href="profile.html" class="nav-item">My Profile</a>
+    </aside>
+
+    <main class="main-content">
+        <div class="disease-page">
+
+            <a href="index.html" class="back-button">← Back to Dashboard</a>
+
+            <section class="disease-hero">
+                <div class="eyebrow">HEALTHBRIDGE AI · HEALTH LIBRARY</div>
+                <h1>Disease Information</h1>
+                <p>Explore common health conditions and learn about their causes, symptoms, and prevention.</p>
+            </section>
+
+            <section class="disease-library">
+
+                <div class="disease-library-header">
+                    <h2 id="pageTitle">Explore Diseases</h2>
+
+                    <select id="languageSelect" class="disease-language">
+                        <option value="en">English</option>
+                        <option value="bn">বাংলা</option>
+                    </select>
+                </div>
+
+                <p class="disease-description" id="libraryDescription">
+                    Search the health library and open a disease to explore its information.
+                </p>
+
+                <input
+                    type="text"
+                    id="diseaseSearch"
+                    class="disease-search"
+                    placeholder="Search diseases..."
+                >
+
+                <div id="diseaseCount" class="disease-count">Loading diseases...</div>
+
+                <div id="diseaseList">
+                    Loading...
+                </div>
+
+            </section>
+
+            <section class="health-notice">
+                <h3>Important Health Notice</h3>
+                <p>
+                    This information is for educational purposes only.
+                    It is not a substitute for professional medical advice,
+                    diagnosis or treatment. Consult a qualified healthcare
+                    professional about health concerns.
+                </p>
+            </section>
+
+            <footer class="main-footer">
+                HealthBridge AI - Your Health, Our Priority
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+<script>
+let diseases = [];
+let currentLanguage = "en";
+
+const diseaseList = document.getElementById("diseaseList");
+const diseaseSearch = document.getElementById("diseaseSearch");
+const languageSelect = document.getElementById("languageSelect");
+const diseaseCount = document.getElementById("diseaseCount");
+
+const words = {
+    en: {
+        title: "Explore Diseases",
+        description: "Search the health library and open a disease to explore its information.",
+        search: "Search diseases...",
+        loading: "Loading diseases...",
+        error: "Could not load disease data. Check data/diseases.json.",
+        empty: "No diseases found.",
+        count: "Total diseases",
+        descriptionHeading: "Description",
+        causes: "Causes",
+        symptoms: "Symptoms",
+        prevention: "Prevention"
+    },
+    bn: {
+        title: "রোগ সম্পর্কে জানুন",
+        description: "রোগের তথ্য খুঁজুন এবং বিস্তারিত জানতে রোগের নামের ওপর ক্লিক করুন।",
+        search: "রোগের নাম লিখে খুঁজুন...",
+        loading: "রোগের তথ্য লোড হচ্ছে...",
+        error: "রোগের তথ্য লোড করা যায়নি। data/diseases.json ফাইলটি পরীক্ষা করুন।",
+        empty: "কোনো রোগ পাওয়া যায়নি।",
+        count: "মোট রোগ",
+        descriptionHeading: "বিবরণ",
+        causes: "কারণ",
+        symptoms: "লক্ষণ",
+        prevention: "প্রতিরোধ"
+    }
+};
+
+function getText(value) {
+    if (value && typeof value === "object" && !Array.isArray(value)) {
+        return value[currentLanguage] || value.en || "";
+    }
+
+    if (Array.isArray(value)) {
+        return value.map(item => getText(item)).join(", ");
+    }
+
+    return value || "";
+}
+
+function addDetail(container, headingText, contentText) {
+    const heading = document.createElement("h4");
+    heading.textContent = headingText;
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = contentText || "—";
+
+    container.appendChild(heading);
+    container.appendChild(paragraph);
+}
+
+function displayDiseases() {
+    const t = words[currentLanguage];
+    const query = diseaseSearch.value.trim().toLowerCase();
+
+    const filtered = diseases.filter(disease => {
+        const name = getText(disease.name).toLowerCase();
+        return name.includes(query);
+    });
+
+    diseaseList.innerHTML = "";
+    diseaseCount.textContent = t.count + ": " + filtered.length;
+
+    if (filtered.length === 0) {
+        diseaseList.innerHTML = "";
+        const emptyMessage = document.createElement("div");
+        emptyMessage.className = "disease-empty";
+        emptyMessage.textContent = t.empty;
+        diseaseList.appendChild(emptyMessage);
+        return;
+    }
+
+    filtered.forEach(disease => {
+        const card = document.createElement("details");
+        card.className = "disease-card";
+
+        const summary = document.createElement("summary");
+        summary.textContent = getText(disease.name);
+
+        const details = document.createElement("div");
+        details.className = "disease-details";
+
+        addDetail(details, t.descriptionHeading, getText(disease.description));
+        addDetail(details, t.causes, getText(disease.causes));
+        addDetail(details, t.symptoms, getText(disease.symptoms));
+        addDetail(details, t.prevention, getText(disease.prevention));
+
+        card.appendChild(summary);
+        card.appendChild(details);
+
+        diseaseList.appendChild(card);
+    });
+}
+
+async function loadDiseases() {
+    diseaseCount.textContent = words[currentLanguage].loading;
+
+    try {
+        const response = await fetch("data/diseases.json");
+
+        if (!response.ok) {
+            throw new Error("Could not load diseases.json");
+        }
+
+        diseases = await response.json();
+        displayDiseases();
+
+    } catch (error) {
+        diseaseList.textContent = words[currentLanguage].error;
+        diseaseCount.textContent = "";
+    }
+}
+
+function changeLanguage() {
+    currentLanguage = languageSelect.value;
+
+    document.getElementById("pageTitle").textContent =
+        words[currentLanguage].title;
+
+    document.getElementById("libraryDescription").textContent =
+        words[currentLanguage].description;
+
+    diseaseSearch.placeholder =
+        words[currentLanguage].search;
+
+    displayDiseases();
+}
+
+languageSelect.addEventListener("change", changeLanguage);
+diseaseSearch.addEventListener("input", displayDiseases);
+
+loadDiseases();
+</script>
+
+</body>
+</html>

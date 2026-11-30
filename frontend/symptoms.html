@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symptom Checker - HealthBridge AI</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .symptom-page {
+            max-width: 1250px;
+            margin: 0 auto;
+            padding-bottom: 30px;
+        }
+
+        .symptom-page .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            margin-bottom: 22px;
+            background: #fff;
+            color: #287747;
+            border: 1px solid #dce9df;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .symptom-page .back-button:hover {
+            background: #edf7ef;
+            transform: translateY(-1px);
+        }
+
+        .symptom-hero {
+            padding: 30px;
+            margin-bottom: 24px;
+            border-radius: 18px;
+            color: white;
+            background: linear-gradient(120deg, #176b46, #43a66b);
+            box-shadow: 0 10px 25px rgba(30, 110, 70, .13);
+        }
+
+        .symptom-hero .eyebrow {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            opacity: .85;
+        }
+
+        .symptom-hero h1 {
+            margin: 10px 0;
+            font-size: 30px;
+        }
+
+        .symptom-hero p {
+            margin: 0;
+            max-width: 650px;
+            line-height: 1.7;
+            opacity: .93;
+        }
+
+        .checker-card {
+            background: #fff;
+            border: 1px solid #e8eee9;
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 22px;
+            box-shadow: 0 8px 25px rgba(25, 60, 40, .05);
+        }
+
+        .checker-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .checker-header h2 {
+            margin: 0;
+            color: #244b35;
+        }
+
+        .checker-card h3 {
+            color: #294b37;
+        }
+
+        .checker-description {
+            color: #718078;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .language-select {
+            padding: 11px 14px;
+            border: 1px solid #dce7df;
+            border-radius: 10px;
+            background: #fafffb;
+            color: #315b40;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .field-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #3e5547;
+        }
+
+        .symptom-search {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #dce7df;
+            border-radius: 11px;
+            background: #fbfdfb;
+            font-size: 15px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .symptom-search:focus {
+            border-color: #49a56b;
+            box-shadow: 0 0 0 3px rgba(73, 165, 107, .1);
+        }
+
+        .symptom-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .symptom-option {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 14px;
+            border: 1px solid #e4ece6;
+            border-radius: 11px;
+            background: #fcfefc;
+            cursor: pointer;
+            transition: .2s;
+            color: #42584a;
+        }
+
+        .symptom-option:hover {
+            border-color: #75b98b;
+            background: #f1f9f3;
+        }
+
+        .symptom-option:has(input:checked) {
+            border-color: #48a16a;
+            background: #edf8ef;
+            color: #21663d;
+            font-weight: 600;
+        }
+
+        .symptom-option input {
+            accent-color: #31965b;
+            width: 17px;
+            height: 17px;
+        }
+
+        .selected-area {
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1px solid #edf1ed;
+        }
+
+        .selected-tags {
+            margin-top: 12px;
+            min-height: 35px;
+        }
+
+        .selected-tag {
+            display: inline-block;
+            padding: 8px 13px;
+            margin: 4px;
+            background: #eaf6ed;
+            color: #287747;
+            border: 1px solid #d7ebdc;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .pain-panel {
+            margin-top: 30px;
+            padding: 24px;
+            background: #f7faf7;
+            border: 1px solid #e4ece5;
+            border-radius: 15px;
+        }
+
+        .pain-panel h3 {
+            margin-top: 0;
+        }
+
+        .pain-scale {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+            color: #64766a;
+            font-size: 13px;
+        }
+
+        .pain-number {
+            font-size: 28px;
+            color: #318653;
+        }
+
+        .pain-slider {
+            width: 100%;
+            accent-color: #31965b;
+            cursor: pointer;
+        }
+
+        .pain-result {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 11px;
+            transition: background .2s;
+        }
+
+        .pain-result p {
+            margin-bottom: 0;
+            line-height: 1.6;
+        }
+
+        .pain-disclaimer {
+            color: #7b867e;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 14px;
+        }
+
+        .review-button {
+            margin-top: 25px;
+            padding: 14px 23px;
+            border: 0;
+            border-radius: 11px;
+            background: linear-gradient(110deg, #25824d, #49a96b);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .review-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 16px rgba(40, 130, 75, .2);
+        }
+
+        .result-message {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 11px;
+            line-height: 1.7;
+        }
+
+        .health-notice {
+            background: #fff;
+            border: 1px solid #f0e6cb;
+            border-left: 4px solid #dda83d;
+            border-radius: 15px;
+            padding: 22px 25px;
+            margin-bottom: 22px;
+        }
+
+        .health-notice h3 {
+            margin-top: 0;
+            color: #76591c;
+        }
+
+        .health-notice p {
+            color: #6e6b60;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 650px) {
+            .symptom-page {
+                padding: 0 12px 25px;
+            }
+
+            .symptom-hero {
+                padding: 23px 20px;
+            }
+
+            .symptom-hero h1 {
+                font-size: 24px;
+            }
+
+            .checker-card {
+                padding: 20px 16px;
+            }
+
+            .pain-panel {
+                padding: 18px 14px;
+            }
+
+            .pain-scale {
+                font-size: 11px;
+            }
+        }
+    </style>
+<script src="layout.js"></script>
+</head>
+
+<body>
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="logo">HealthBridge AI</div>
+
+        <p class="menu-label">MAIN MENU</p>
+        <a href="index.html" class="nav-item">Dashboard</a>
+        <a href="diseases.html" class="nav-item">Disease Information</a>
+        <a href="chatbot.html" class="nav-item">AI Assistant</a>
+
+        <p class="menu-label">PERSONAL</p>
+        <a href="history.html" class="nav-item">Medical History</a>
+        <a href="appointments.html" class="nav-item">Appointments</a>
+        <a href="profile.html" class="nav-item">My Profile</a>
+    </aside>
+
+    <main class="main-content">
+        <div class="symptom-page">
+
+            <a href="index.html" class="back-button">← Back to Dashboard</a>
+
+            <section class="symptom-hero">
+                <div class="eyebrow">HEALTHBRIDGE AI · HEALTH TOOL</div>
+                <h1>Symptom Checker</h1>
+                <p>Select the symptoms you are experiencing and review their details. This tool provides general health information, not a medical diagnosis.</p>
+            </section>
+
+            <section class="checker-card">
+
+                <div class="checker-header">
+                    <h2 id="checkerTitle">Check Your Symptoms</h2>
+
+                    <select id="languageSelect" class="language-select">
+                        <option value="en">English</option>
+                        <option value="bn">বাংলা</option>
+                    </select>
+                </div>
+
+                <p id="checkerDescription" class="checker-description">
+                    Search and select all symptoms that you are experiencing.
+                </p>
+
+                <label id="searchLabel" class="field-label" for="symptomSearch">Search Symptoms</label>
+
+                <input
+                    type="text"
+                    id="symptomSearch"
+                    class="symptom-search"
+                    placeholder="Type a symptom..."
+                >
+
+                <h3 id="symptomHeading">Available Symptoms</h3>
+
+                <div id="symptomList" class="symptom-grid">
+                    Loading symptoms...
+                </div>
+
+                <div class="selected-area">
+                    <h3 id="selectedHeading">Selected Symptoms: 0</h3>
+                    <div id="selectedSymptoms" class="selected-tags">None</div>
+                </div>
+
+                <div class="pain-panel">
+                    <h3 id="painHeading">Pain Level</h3>
+
+                    <p id="painDescription" class="checker-description">
+                        Select how severe your pain feels, from 1 to 10.
+                    </p>
+
+                    <div class="pain-scale">
+                        <span id="painMin">1 - Mild</span>
+                        <strong id="painValue" class="pain-number">5</strong>
+                        <span id="painMax">10 - Severe</span>
+                    </div>
+
+                    <input
+                        type="range"
+                        id="painSlider"
+                        class="pain-slider"
+                        min="1"
+                        max="10"
+                        value="5"
+                        step="1"
+                    >
+
+                    <div id="painResult" class="pain-result" style="background:#fff3cd;">
+                        <strong id="painLevel">Moderate pain</strong>
+                        <p id="painAdvice">
+                            Monitor your symptoms. Seek medical advice if the pain persists or worsens.
+                        </p>
+                    </div>
+
+                    <p id="painDisclaimer" class="pain-disclaimer">
+                        This scale describes pain intensity only. It does not calculate your medical risk or diagnose a condition.
+                    </p>
+                </div>
+
+                <button id="checkButton" type="button" class="review-button">
+                    Review Selected Symptoms
+                </button>
+
+                <div id="resultMessage" class="result-message" style="display:none;"></div>
+            </section>
+
+            <section class="health-notice">
+                <h3>Important Health Notice</h3>
+                <p>
+                    This symptom checker is for educational purposes only.
+                    It does not provide a medical diagnosis. Consult a qualified
+                    healthcare professional for medical advice.
+                </p>
+                <p>
+                    If you have severe breathing difficulty, chest pain,
+                    unconsciousness or other emergency symptoms, seek urgent
+                    medical care.
+                </p>
+            </section>
+
+            <footer class="main-footer">
+                HealthBridge AI - Your Health, Our Priority
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+<script>
+let allSymptoms = [];
+let selectedSymptoms = [];
+let currentLanguage = "en";
+
+const languageSelect = document.getElementById("languageSelect");
+const symptomList = document.getElementById("symptomList");
+const symptomSearch = document.getElementById("symptomSearch");
+const selectedSymptomsBox = document.getElementById("selectedSymptoms");
+const selectedHeading = document.getElementById("selectedHeading");
+const resultMessage = document.getElementById("resultMessage");
+
+const painSlider = document.getElementById("painSlider");
+const painValue = document.getElementById("painValue");
+const painLevel = document.getElementById("painLevel");
+const painAdvice = document.getElementById("painAdvice");
+const painResult = document.getElementById("painResult");
+
+const translations = {
+    en: {
+        title: "Check Your Symptoms",
+        description: "Search and select all symptoms that you are experiencing.",
+        searchLabel: "Search Symptoms",
+        placeholder: "Type a symptom...",
+        heading: "Available Symptoms",
+        selected: "Selected Symptoms",
+        button: "Review Selected Symptoms",
+        none: "None",
+        empty: "Please select at least one symptom.",
+        success: "Your selected symptoms have been recorded for review. This is not a medical diagnosis.",
+        loading: "Loading symptoms...",
+        error: "Could not load symptoms. Please check that frontend/data/symptoms.json exists.",
+        notFound: "No symptoms found.",
+        painHeading: "Pain Level",
+        painDescription: "Select how severe your pain feels, from 1 to 10.",
+        painMin: "1 - Mild",
+        painMax: "10 - Severe",
+        mild: "Mild pain",
+        moderate: "Moderate pain",
+        severe: "Severe pain",
+        mildAdvice: "Your reported pain is mild. Monitor your symptoms.",
+        moderateAdvice: "Your reported pain is moderate. Seek medical advice if it persists or worsens.",
+        severeAdvice: "Your reported pain is severe. Consider prompt medical evaluation. Seek emergency care if you have chest pain, breathing difficulty, fainting or other emergency symptoms.",
+        disclaimer: "This scale describes pain intensity only. It does not calculate your medical risk or diagnose a condition."
+    },
+
+    bn: {
+        title: "আপনার উপসর্গ যাচাই করুন",
+        description: "আপনার যে উপসর্গগুলো হচ্ছে সেগুলো খুঁজে নির্বাচন করুন।",
+        searchLabel: "উপসর্গ খুঁজুন",
+        placeholder: "উপসর্গের নাম লিখুন...",
+        heading: "উপলব্ধ উপসর্গ",
+        selected: "নির্বাচিত উপসর্গ",
+        button: "নির্বাচিত উপসর্গ দেখুন",
+        none: "কোনো উপসর্গ নির্বাচন করা হয়নি",
+        empty: "অনুগ্রহ করে অন্তত একটি উপসর্গ নির্বাচন করুন।",
+        success: "আপনার নির্বাচিত উপসর্গগুলো পর্যালোচনার জন্য দেখানো হয়েছে। এটি কোনো চিকিৎসা নির্ণয় নয়।",
+        loading: "উপসর্গ লোড হচ্ছে...",
+        error: "উপসর্গ লোড করা যায়নি। frontend/data/symptoms.json ফাইলটি পরীক্ষা করুন।",
+        notFound: "কোনো উপসর্গ পাওয়া যায়নি।",
+        painHeading: "ব্যথার মাত্রা",
+        painDescription: "আপনার ব্যথা কতটা তীব্র তা ১ থেকে ১০-এর মধ্যে নির্বাচন করুন।",
+        painMin: "১ - হালকা",
+        painMax: "১০ - তীব্র",
+        mild: "হালকা ব্যথা",
+        moderate: "মাঝারি ব্যথা",
+        severe: "তীব্র ব্যথা",
+        mildAdvice: "আপনার উল্লেখ করা ব্যথা হালকা। উপসর্গের দিকে নজর রাখুন।",
+        moderateAdvice: "আপনার উল্লেখ করা ব্যথা মাঝারি। ব্যথা না কমলে বা বাড়লে চিকিৎসকের পরামর্শ নিন।",
+        severeAdvice: "আপনার উল্লেখ করা ব্যথা তীব্র। দ্রুত চিকিৎসকের মূল্যায়ন নেওয়ার কথা বিবেচনা করুন। বুকে ব্যথা, শ্বাসকষ্ট বা অজ্ঞান হওয়ার মতো লক্ষণ থাকলে জরুরি চিকিৎসা নিন।",
+        disclaimer: "এই স্কেল শুধু ব্যথার তীব্রতা বোঝায়। এটি রোগের ঝুঁকি নির্ণয় বা রোগ নির্ণয় করে না।"
+    }
+};
+
+async function loadSymptoms() {
+    try {
+        const response = await fetch("data/symptoms.json");
+
+        if (!response.ok) {
+            throw new Error("Symptoms file not found");
+        }
+
+        allSymptoms = await response.json();
+        displaySymptoms();
+    } catch (error) {
+        symptomList.textContent = translations[currentLanguage].error;
+    }
+}
+
+function displaySymptoms() {
+    const searchText = symptomSearch.value.trim().toLowerCase();
+
+    const filteredSymptoms = allSymptoms.filter(symptom => {
+        const name = symptom.name[currentLanguage] || symptom.name.en;
+        return name.toLowerCase().includes(searchText);
+    });
+
+    symptomList.innerHTML = "";
+
+    if (filteredSymptoms.length === 0) {
+        symptomList.textContent = translations[currentLanguage].notFound;
+        return;
+    }
+
+    filteredSymptoms.forEach(symptom => {
+        const label = document.createElement("label");
+        label.className = "symptom-option";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = selectedSymptoms.includes(symptom.id);
+
+        checkbox.addEventListener("change", () => {
+            if (checkbox.checked) {
+                if (!selectedSymptoms.includes(symptom.id)) {
+                    selectedSymptoms.push(symptom.id);
+                }
+            } else {
+                selectedSymptoms = selectedSymptoms.filter(
+                    id => id !== symptom.id
+                );
+            }
+
+            updateSelectedSymptoms();
+        });
+
+        const name = document.createElement("span");
+        name.textContent = symptom.name[currentLanguage] || symptom.name.en;
+
+        label.appendChild(checkbox);
+        label.appendChild(name);
+        symptomList.appendChild(label);
+    });
+}
+
+function updateSelectedSymptoms() {
+    selectedHeading.textContent =
+        translations[currentLanguage].selected + ": " +
+        selectedSymptoms.length;
+
+    selectedSymptomsBox.innerHTML = "";
+
+    if (selectedSymptoms.length === 0) {
+        selectedSymptomsBox.textContent = translations[currentLanguage].none;
+        return;
+    }
+
+    selectedSymptoms.forEach(id => {
+        const symptom = allSymptoms.find(item => item.id === id);
+
+        if (symptom) {
+            const tag = document.createElement("span");
+            tag.className = "selected-tag";
+            tag.textContent =
+                symptom.name[currentLanguage] || symptom.name.en;
+
+            selectedSymptomsBox.appendChild(tag);
+        }
+    });
+}
+
+function updatePainLevel() {
+    const level = Number(painSlider.value);
+    const t = translations[currentLanguage];
+
+    painValue.textContent = level;
+
+    if (level <= 3) {
+        painLevel.textContent = t.mild;
+        painAdvice.textContent = t.mildAdvice;
+        painResult.style.background = "#e9f5e2";
+    } else if (level <= 6) {
+        painLevel.textContent = t.moderate;
+        painAdvice.textContent = t.moderateAdvice;
+        painResult.style.background = "#fff3cd";
+    } else {
+        painLevel.textContent = t.severe;
+        painAdvice.textContent = t.severeAdvice;
+        painResult.style.background = "#f8d7da";
+    }
+}
+
+function changeLanguage() {
+    currentLanguage = languageSelect.value;
+    const t = translations[currentLanguage];
+
+    document.getElementById("checkerTitle").textContent = t.title;
+    document.getElementById("checkerDescription").textContent = t.description;
+    document.getElementById("searchLabel").textContent = t.searchLabel;
+    document.getElementById("symptomHeading").textContent = t.heading;
+    document.getElementById("checkButton").textContent = t.button;
+
+    document.getElementById("painHeading").textContent = t.painHeading;
+    document.getElementById("painDescription").textContent = t.painDescription;
+    document.getElementById("painMin").textContent = t.painMin;
+    document.getElementById("painMax").textContent = t.painMax;
+    document.getElementById("painDisclaimer").textContent = t.disclaimer;
+
+    symptomSearch.placeholder = t.placeholder;
+
+    displaySymptoms();
+    updateSelectedSymptoms();
+    updatePainLevel();
+
+    resultMessage.style.display = "none";
+}
+
+languageSelect.addEventListener("change", changeLanguage);
+symptomSearch.addEventListener("input", displaySymptoms);
+painSlider.addEventListener("input", updatePainLevel);
+
+document.getElementById("checkButton").addEventListener("click", () => {
+    const t = translations[currentLanguage];
+
+    resultMessage.style.display = "block";
+
+    if (selectedSymptoms.length === 0) {
+        resultMessage.textContent = t.empty;
+        resultMessage.style.background = "#fff3cd";
+        return;
+    }
+
+    resultMessage.textContent =
+        t.success + " " +
+        (currentLanguage === "bn" ? "ব্যথার মাত্রা: " : "Pain level: ") +
+        painSlider.value + "/10.";
+
+    resultMessage.style.background = "#e9f5e2";
+});
+
+updatePainLevel();
+loadSymptoms();
+</script>
+
+</body>
+</html>

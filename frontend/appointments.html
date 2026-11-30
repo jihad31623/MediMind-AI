@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointments - HealthBridge AI</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #243447;
+            background:
+                radial-gradient(circle at top left, #e1f5f3, transparent 32%),
+                linear-gradient(135deg, #f4f8fc, #eef6f8);
+        }
+
+        button, input, textarea, select {
+            font: inherit;
+        }
+
+        .container {
+            width: min(900px, calc(100% - 32px));
+            margin: 35px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 32px;
+            border: 1px solid #e1ebef;
+            border-radius: 22px;
+            box-shadow: 0 15px 45px rgba(36, 65, 82, 0.08);
+        }
+
+        .top-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        button {
+            border: 0;
+            border-radius: 10px;
+            padding: 12px 18px;
+            background: #087f8c;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #066773;
+            transform: translateY(-1px);
+        }
+
+        .back-button {
+            background: #edf6f7;
+            color: #066773;
+        }
+
+        .back-button:hover {
+            background: #dceff0;
+        }
+
+        .language-button {
+            background: #243b53;
+        }
+
+        .hero { margin-bottom: 28px; }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 30px;
+            background: #e6f5f4;
+            color: #066773;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            margin: 0;
+            color: #173b4b;
+            font-size: clamp(27px, 5vw, 35px);
+        }
+
+        .hero p {
+            color: #718096;
+            line-height: 1.7;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 30px 0 18px;
+        }
+
+        .section-icon {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            background: #e6f5f4;
+            border-radius: 11px;
+            font-size: 19px;
+        }
+
+        h2 {
+            margin: 0;
+            font-size: 20px;
+            color: #243b53;
+        }
+
+        .form-panel {
+            padding: 24px;
+            border: 1px solid #e4edf2;
+            border-radius: 17px;
+            background: #fbfdfe;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 18px;
+        }
+
+        .field {
+            margin-bottom: 17px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #34495e;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d9e4ea;
+            border-radius: 10px;
+            outline: none;
+            background: white;
+            color: #243447;
+            font-size: 14px;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #087f8c;
+            box-shadow: 0 0 0 3px rgba(8, 127, 140, 0.1);
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .cancel-button {
+            background: #718096;
+        }
+
+        .appointments-section { margin-top: 35px; }
+
+        .appointment-item {
+            margin-top: 15px;
+            padding: 20px;
+            border: 1px solid #e4edf2;
+            border-radius: 15px;
+            background: white;
+        }
+
+        .appointment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .appointment-header h3 {
+            margin: 0;
+            color: #087f8c;
+            font-size: 18px;
+        }
+
+        .appointment-date {
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #edf5f8;
+            color: #526b7a;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .detail {
+            margin: 10px 0;
+            color: #526174;
+            font-size: 14px;
+            line-height: 1.65;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .detail strong { color: #34495e; }
+
+        .record-actions {
+            display: flex;
+            gap: 9px;
+            margin-top: 17px;
+            padding-top: 14px;
+            border-top: 1px solid #edf1f4;
+        }
+
+        .record-actions button {
+            padding: 9px 15px;
+            font-size: 13px;
+        }
+
+        .delete-button {
+            background: #fff0ef;
+            color: #c0392b;
+        }
+
+        .delete-button:hover {
+            background: #fce0dd;
+        }
+
+        .empty-state {
+            padding: 35px 20px;
+            text-align: center;
+            border: 1px dashed #cbdbe3;
+            border-radius: 15px;
+            background: #f9fcfd;
+            color: #718096;
+            line-height: 1.7;
+        }
+
+        .empty-icon {
+            display: block;
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .notice {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            margin-top: 28px;
+            padding: 16px;
+            border: 1px solid #dcecf2;
+            border-radius: 13px;
+            background: #f1f8fb;
+            color: #607789;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: calc(100% - 20px);
+                margin: 15px auto;
+            }
+
+            .card { padding: 20px 15px; }
+
+            .form-panel { padding: 17px 13px; }
+
+            .form-grid { grid-template-columns: 1fr; }
+
+            .field.full { grid-column: auto; }
+
+            .top-actions button {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+        }
+    </style>
+<script src="layout.js"></script>
+</head>
+
+<body>
+<div class="container">
+    <main class="card">
+
+        <div class="top-actions">
+            <button type="button" class="back-button" id="backButton">
+                ← Back to Dashboard
+            </button>
+
+            <button type="button" class="language-button" id="languageButton">
+                বাংলা
+            </button>
+        </div>
+
+        <header class="hero">
+            <span class="eyebrow" id="eyebrow">HEALTHCARE PLANNING</span>
+            <h1 id="pageTitle">Appointments</h1>
+            <p id="pageDescription">
+                Schedule and manage your medical appointments.
+            </p>
+        </header>
+
+        <div class="section-heading">
+            <span class="section-icon">📅</span>
+            <h2 id="formTitle">Book an Appointment</h2>
+        </div>
+
+        <section class="form-panel">
+            <form id="appointmentForm">
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="appointmentDate" id="dateLabel">
+                            Appointment Date
+                        </label>
+                        <input type="date" id="appointmentDate" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="appointmentTime" id="timeLabel">
+                            Appointment Time
+                        </label>
+                        <input type="time" id="appointmentTime" required>
+                    </div>
+
+                    <div class="field full">
+                        <label for="doctor" id="doctorLabel">
+                            Doctor's Name
+                        </label>
+                        <input
+                            type="text"
+                            id="doctor"
+                            placeholder="Enter doctor's name"
+                            required
+                        >
+                    </div>
+
+                    <div class="field full">
+                        <label for="reason" id="reasonLabel">
+                            Appointment Reason
+                        </label>
+                        <input
+                            type="text"
+                            id="reason"
+                            placeholder="Example: General checkup"
+                            required
+                        >
+                    </div>
+
+                    <div class="field full">
+                        <label for="notes" id="notesLabel">
+                            Additional Notes
+                        </label>
+                        <textarea
+                            id="notes"
+                            placeholder="Any additional information"
+                        ></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="saveButton">
+                        Save Appointment
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancelButton"
+                        class="cancel-button"
+                        hidden
+                    >
+                        Cancel Edit
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="appointments-section">
+            <div class="section-heading">
+                <span class="section-icon">▤</span>
+                <h2 id="savedTitle">My Appointments</h2>
+            </div>
+
+            <div id="appointmentList"></div>
+        </section>
+
+        <div class="notice">
+            <span>🔒</span>
+            <span id="noticeText">
+                Appointment records are saved only in this browser on this
+                device. They are not sent to a clinic or doctor.
+            </span>
+        </div>
+
+    </main>
+</div>
+
+<script src="activity.js"></script>
+<script>
+    const form = document.getElementById("appointmentForm");
+    const appointmentList = document.getElementById("appointmentList");
+    const saveButton = document.getElementById("saveButton");
+    const cancelButton = document.getElementById("cancelButton");
+    const languageButton = document.getElementById("languageButton");
+
+    let language = localStorage.getItem("healthBridgeLanguage") || "en";
+
+    let appointments = JSON.parse(
+        localStorage.getItem("healthBridgeAppointments") || "[]"
+    );
+
+    let editingIndex = null;
+
+    const dateInput = document.getElementById("appointmentDate");
+    const timeInput = document.getElementById("appointmentTime");
+    const doctorInput = document.getElementById("doctor");
+    const reasonInput = document.getElementById("reason");
+    const notesInput = document.getElementById("notes");
+
+    const translations = {
+        en: {
+            eyebrow: "HEALTHCARE PLANNING",
+            title: "Appointments",
+            description: "Schedule and manage your medical appointments.",
+            formTitle: "Book an Appointment",
+            date: "Appointment Date",
+            time: "Appointment Time",
+            doctor: "Doctor's Name",
+            doctorPlaceholder: "Enter doctor's name",
+            reason: "Appointment Reason",
+            reasonPlaceholder: "Example: General checkup",
+            notes: "Additional Notes",
+            notesPlaceholder: "Any additional information",
+            save: "Save Appointment",
+            update: "Update Appointment",
+            cancel: "Cancel Edit",
+            saved: "My Appointments",
+            empty: "No appointments saved yet.",
+            edit: "Edit",
+            delete: "Delete",
+            datePrefix: "Date: ",
+            timePrefix: "Time: ",
+            doctorPrefix: "Doctor: ",
+            reasonPrefix: "Reason: ",
+            notesPrefix: "Notes: ",
+            confirmDelete: "Are you sure you want to delete this appointment?",
+            notice: "Appointment records are saved only in this browser on this device. They are not sent to a clinic or doctor.",
+            back: "← Back to Dashboard",
+            languageButton: "বাংলা"
+        },
+
+        bn: {
+            eyebrow: "স্বাস্থ্যসেবা পরিকল্পনা",
+            title: "অ্যাপয়েন্টমেন্ট",
+            description: "আপনার চিকিৎসার অ্যাপয়েন্টমেন্ট তৈরি ও পরিচালনা করুন।",
+            formTitle: "অ্যাপয়েন্টমেন্ট তৈরি করুন",
+            date: "অ্যাপয়েন্টমেন্টের তারিখ",
+            time: "অ্যাপয়েন্টমেন্টের সময়",
+            doctor: "ডাক্তারের নাম",
+            doctorPlaceholder: "ডাক্তারের নাম লিখুন",
+            reason: "অ্যাপয়েন্টমেন্টের কারণ",
+            reasonPlaceholder: "উদাহরণ: সাধারণ স্বাস্থ্য পরীক্ষা",
+            notes: "অতিরিক্ত তথ্য",
+            notesPlaceholder: "অন্য কোনো তথ্য থাকলে লিখুন",
+            save: "অ্যাপয়েন্টমেন্ট সংরক্ষণ",
+            update: "অ্যাপয়েন্টমেন্ট আপডেট",
+            cancel: "সম্পাদনা বাতিল",
+            saved: "আমার অ্যাপয়েন্টমেন্ট",
+            empty: "এখনো কোনো অ্যাপয়েন্টমেন্ট সংরক্ষণ করা হয়নি।",
+            edit: "সম্পাদনা",
+            delete: "মুছে ফেলুন",
+            datePrefix: "তারিখ: ",
+            timePrefix: "সময়: ",
+            doctorPrefix: "ডাক্তার: ",
+            reasonPrefix: "কারণ: ",
+            notesPrefix: "অতিরিক্ত তথ্য: ",
+            confirmDelete: "আপনি কি নিশ্চিত যে এই অ্যাপয়েন্টমেন্টটি মুছে ফেলতে চান?",
+            notice: "অ্যাপয়েন্টমেন্টের তথ্য শুধু এই ডিভাইসের এই ব্রাউজারে সংরক্ষিত থাকে। এগুলো কোনো ক্লিনিক বা ডাক্তারের কাছে পাঠানো হয় না।",
+            back: "← ড্যাশবোর্ডে ফিরে যান",
+            languageButton: "English"
+        }
+    };
+
+    function applyLanguage() {
+        const t = translations[language];
+
+        document.documentElement.lang = language === "bn" ? "bn" : "en";
+
+        document.getElementById("eyebrow").textContent = t.eyebrow;
+        document.getElementById("pageTitle").textContent = t.title;
+        document.getElementById("pageDescription").textContent = t.description;
+        document.getElementById("formTitle").textContent = t.formTitle;
+        document.getElementById("dateLabel").textContent = t.date;
+        document.getElementById("timeLabel").textContent = t.time;
+        document.getElementById("doctorLabel").textContent = t.doctor;
+        document.getElementById("reasonLabel").textContent = t.reason;
+        document.getElementById("notesLabel").textContent = t.notes;
+        document.getElementById("savedTitle").textContent = t.saved;
+        document.getElementById("noticeText").textContent = t.notice;
+        document.getElementById("backButton").textContent = t.back;
+
+        languageButton.textContent = t.languageButton;
+
+        doctorInput.placeholder = t.doctorPlaceholder;
+        reasonInput.placeholder = t.reasonPlaceholder;
+        notesInput.placeholder = t.notesPlaceholder;
+
+        saveButton.textContent =
+            editingIndex === null ? t.save : t.update;
+
+        cancelButton.textContent = t.cancel;
+
+        displayAppointments();
+    }
+
+    function addDetail(item, label, value) {
+        const paragraph = document.createElement("p");
+        paragraph.className = "detail";
+
+        const strong = document.createElement("strong");
+        strong.textContent = label;
+
+        paragraph.appendChild(strong);
+        paragraph.appendChild(
+            document.createTextNode(value || "-")
+        );
+
+        item.appendChild(paragraph);
+    }
+
+    function displayAppointments() {
+        const t = translations[language];
+
+        appointmentList.innerHTML = "";
+
+        if (appointments.length === 0) {
+            const empty = document.createElement("div");
+            empty.className = "empty-state";
+
+            const icon = document.createElement("span");
+            icon.className = "empty-icon";
+            icon.textContent = "📅";
+
+            const message = document.createElement("span");
+            message.textContent = t.empty;
+
+            empty.append(icon, message);
+            appointmentList.appendChild(empty);
+            return;
+        }
+
+        appointments.forEach((appointment, index) => {
+            const item = document.createElement("article");
+            item.className = "appointment-item";
+
+            const header = document.createElement("div");
+            header.className = "appointment-header";
+
+            const title = document.createElement("h3");
+            title.textContent = appointment.doctor;
+
+            const date = document.createElement("span");
+            date.className = "appointment-date";
+            date.textContent = t.datePrefix + appointment.date;
+
+            header.append(title, date);
+
+            addDetail(item, t.timePrefix, appointment.time);
+            addDetail(item, t.doctorPrefix, appointment.doctor);
+            addDetail(item, t.reasonPrefix, appointment.reason);
+            addDetail(item, t.notesPrefix, appointment.notes);
+
+            const actions = document.createElement("div");
+            actions.className = "record-actions";
+
+            const editButton = document.createElement("button");
+            editButton.textContent = t.edit;
+            editButton.onclick = function() {
+                editAppointment(index);
+            };
+
+            const deleteButton = document.createElement("button");
+            deleteButton.className = "delete-button";
+            deleteButton.textContent = t.delete;
+
+            deleteButton.onclick = function() {
+                if (!confirm(t.confirmDelete)) return;
+
+                const removed = appointments[index];
+                appointments.splice(index, 1);
+
+                hbSaveActivity(
+                    "appointment_deleted",
+                    removed.doctor + " · " + removed.date
+                );
+
+                if (editingIndex === index) {
+                    resetForm();
+                } else if (
+                    editingIndex !== null &&
+                    editingIndex > index
+                ) {
+                    editingIndex--;
+                }
+
+                saveAppointments();
+            };
+
+            actions.append(editButton, deleteButton);
+            item.append(header, actions);
+
+            appointmentList.appendChild(item);
+        });
+    }
+
+    function saveAppointments() {
+        localStorage.setItem(
+            "healthBridgeAppointments",
+            JSON.stringify(appointments)
+        );
+
+        displayAppointments();
+    }
+
+    function editAppointment(index) {
+        const appointment = appointments[index];
+
+        dateInput.value = appointment.date;
+        timeInput.value = appointment.time;
+        doctorInput.value = appointment.doctor;
+        reasonInput.value = appointment.reason;
+        notesInput.value = appointment.notes || "";
+
+        editingIndex = index;
+        cancelButton.hidden = false;
+
+        applyLanguage();
+
+        form.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+
+    function resetForm() {
+        form.reset();
+
+        editingIndex = null;
+        cancelButton.hidden = true;
+
+        applyLanguage();
+    }
+
+    cancelButton.addEventListener("click", resetForm);
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const appointment = {
+            date: dateInput.value,
+            time: timeInput.value,
+            doctor: doctorInput.value.trim(),
+            reason: reasonInput.value.trim(),
+            notes: notesInput.value.trim()
+        };
+
+        const wasEditing = editingIndex !== null;
+
+        if (wasEditing) {
+            appointments[editingIndex] = appointment;
+        } else {
+            appointments.push(appointment);
+        }
+
+        saveAppointments();
+
+        hbSaveActivity(
+            wasEditing ? "appointment_updated" : "appointment_created",
+            appointment.doctor + " · " + appointment.date
+        );
+
+        resetForm();
+    });
+
+    languageButton.addEventListener("click", function() {
+        language = language === "en" ? "bn" : "en";
+
+        localStorage.setItem("healthBridgeLanguage", language);
+
+        applyLanguage();
+    });
+
+    document.getElementById("backButton").addEventListener(
+        "click",
+        function() {
+            window.location.href = "index.html";
+        }
+    );
+
+    applyLanguage();
+</script>
+
+</body>
+</html>

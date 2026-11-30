@@ -1,0 +1,163 @@
+
+[
+  {
+    "id": 1,
+    "name": {"en": "Common Cold", "bn": "সাধারণ সর্দি"},
+    "description": {"en": "A viral infection of the nose and throat.", "bn": "নাক ও গলার একটি ভাইরাসজনিত সংক্রমণ।"},
+    "causes": {"en": ["Cold viruses", "Contact with infected people"], "bn": ["সর্দির ভাইরাস", "আক্রান্ত ব্যক্তির সংস্পর্শ"]},
+    "symptoms": {"en": ["Runny nose", "Sneezing", "Cough", "Sore throat"], "bn": ["নাক দিয়ে পানি পড়া", "হাঁচি", "কাশি", "গলাব্যথা"]},
+    "prevention": {"en": ["Wash hands regularly", "Avoid close contact with sick people"], "bn": ["নিয়মিত হাত ধোয়া", "আক্রান্ত ব্যক্তির কাছ থেকে দূরে থাকা"]}
+  },
+  {
+    "id": 2,
+    "name": {"en": "Influenza (Flu)", "bn": "ইনফ্লুয়েঞ্জা (ফ্লু)"},
+    "description": {"en": "A contagious respiratory illness caused by influenza viruses.", "bn": "ইনফ্লুয়েঞ্জা ভাইরাসের কারণে হওয়া সংক্রামক শ্বাসতন্ত্রের অসুস্থতা।"},
+    "causes": {"en": ["Influenza virus infection", "Respiratory droplets"], "bn": ["ইনফ্লুয়েঞ্জা ভাইরাসের সংক্রমণ", "শ্বাসতন্ত্রের ক্ষুদ্র জলকণা"]},
+    "symptoms": {"en": ["Fever", "Body aches", "Cough", "Fatigue"], "bn": ["জ্বর", "শরীর ব্যথা", "কাশি", "ক্লান্তি"]},
+    "prevention": {"en": ["Annual flu vaccination", "Hand hygiene", "Cover coughs and sneezes"], "bn": ["প্রতি বছর ফ্লুর টিকা নেওয়া", "হাত পরিষ্কার রাখা", "কাশি ও হাঁচির সময় মুখ ঢেকে রাখা"]}
+  },
+  {
+    "id": 3,
+    "name": {"en": "Dengue", "bn": "ডেঙ্গু"},
+    "description": {"en": "A mosquito-borne viral disease transmitted by infected Aedes mosquitoes.", "bn": "আক্রান্ত এডিস মশার কামড়ে ছড়ানো ভাইরাসজনিত রোগ।"},
+    "causes": {"en": ["Dengue virus", "Bite of an infected Aedes mosquito"], "bn": ["ডেঙ্গু ভাইরাস", "আক্রান্ত এডিস মশার কামড়"]},
+    "symptoms": {"en": ["High fever", "Severe headache", "Muscle pain", "Rash"], "bn": ["উচ্চ জ্বর", "তীব্র মাথাব্যথা", "পেশিতে ব্যথা", "ত্বকে ফুসকুড়ি"]},
+    "prevention": {"en": ["Remove standing water", "Use mosquito repellent", "Use mosquito nets"], "bn": ["জমে থাকা পানি সরানো", "মশা প্রতিরোধক ব্যবহার", "মশারি ব্যবহার"]}
+  },
+  {
+    "id": 4,
+    "name": {"en": "Diabetes", "bn": "ডায়াবেটিস"},
+    "description": {"en": "A chronic condition that causes high blood glucose levels.", "bn": "এটি একটি দীর্ঘমেয়াদি রোগ, যাতে রক্তে গ্লুকোজের মাত্রা বেড়ে যায়।"},
+    "causes": {"en": ["Insufficient insulin production", "Insulin resistance", "Genetic and lifestyle factors"], "bn": ["ইনসুলিনের ঘাটতি", "ইনসুলিনের কার্যকারিতা কমে যাওয়া", "বংশগত ও জীবনযাপনের কারণ"]},
+    "symptoms": {"en": ["Increased thirst", "Frequent urination", "Fatigue", "Unexplained weight loss"], "bn": ["অতিরিক্ত পিপাসা", "ঘন ঘন প্রস্রাব", "ক্লান্তি", "কারণ ছাড়া ওজন কমে যাওয়া"]},
+    "prevention": {"en": ["Maintain a healthy weight", "Exercise regularly", "Eat a balanced diet"], "bn": ["স্বাস্থ্যকর ওজন বজায় রাখা", "নিয়মিত ব্যায়াম", "সুষম খাবার খাওয়া"]}
+  },
+  {
+    "id": 5,
+    "name": {"en": "Hypertension", "bn": "উচ্চ রক্তচাপ"},
+    "description": {"en": "A condition in which blood pressure remains consistently elevated.", "bn": "এমন একটি অবস্থা যেখানে রক্তচাপ দীর্ঘসময় স্বাভাবিকের চেয়ে বেশি থাকে।"},
+    "causes": {"en": ["Genetics", "High salt intake", "Inactivity", "Other medical conditions"], "bn": ["বংশগত কারণ", "অতিরিক্ত লবণ খাওয়া", "শারীরিক পরিশ্রমের অভাব", "অন্যান্য শারীরিক সমস্যা"]},
+    "symptoms": {"en": ["Often no symptoms", "Sometimes headache or dizziness"], "bn": ["অনেক সময় কোনো লক্ষণ থাকে না", "কখনো মাথাব্যথা বা মাথা ঘোরা"]},
+    "prevention": {"en": ["Reduce salt intake", "Exercise regularly", "Monitor blood pressure"], "bn": ["লবণ কম খাওয়া", "নিয়মিত ব্যায়াম", "রক্তচাপ পরীক্ষা করা"]}
+  },
+  {
+    "id": 6,
+    "name": {"en": "Asthma", "bn": "হাঁপানি"},
+    "description": {"en": "A chronic condition that inflames and narrows the airways.", "bn": "শ্বাসনালিতে প্রদাহ ও সংকোচন সৃষ্টি করে এমন দীর্ঘমেয়াদি রোগ।"},
+    "causes": {"en": ["Allergens", "Smoke", "Air pollution", "Genetic factors"], "bn": ["অ্যালার্জির উপাদান", "ধোঁয়া", "বায়ুদূষণ", "বংশগত কারণ"]},
+    "symptoms": {"en": ["Wheezing", "Shortness of breath", "Chest tightness", "Cough"], "bn": ["শ্বাসে সাঁ সাঁ শব্দ", "শ্বাসকষ্ট", "বুকে চাপ", "কাশি"]},
+    "prevention": {"en": ["Avoid known triggers", "Follow prescribed treatment", "Avoid smoking"], "bn": ["যেসব কারণে সমস্যা বাড়ে সেগুলো এড়িয়ে চলা", "চিকিৎসকের পরামর্শ মেনে চলা", "ধূমপান এড়িয়ে চলা"]}
+  },
+  {
+    "id": 7,
+    "name": {"en": "Pneumonia", "bn": "নিউমোনিয়া"},
+    "description": {"en": "An infection that causes inflammation in the lungs.", "bn": "ফুসফুসে সংক্রমণ ও প্রদাহ সৃষ্টি করে এমন রোগ।"},
+    "causes": {"en": ["Bacteria", "Viruses", "Fungi"], "bn": ["ব্যাকটেরিয়া", "ভাইরাস", "ছত্রাক"]},
+    "symptoms": {"en": ["Fever", "Cough", "Chest pain", "Difficulty breathing"], "bn": ["জ্বর", "কাশি", "বুকে ব্যথা", "শ্বাস নিতে কষ্ট"]},
+    "prevention": {"en": ["Recommended vaccination", "Hand washing", "Avoid smoking"], "bn": ["প্রয়োজনীয় টিকা নেওয়া", "হাত ধোয়া", "ধূমপান এড়িয়ে চলা"]}
+  },
+  {
+    "id": 8,
+    "name": {"en": "Tuberculosis (TB)", "bn": "যক্ষ্মা"},
+    "description": {"en": "An infectious disease that most often affects the lungs.", "bn": "একটি সংক্রামক রোগ, যা সাধারণত ফুসফুসে আক্রান্ত করে।"},
+    "causes": {"en": ["Mycobacterium tuberculosis bacteria", "Airborne transmission"], "bn": ["মাইকোব্যাকটেরিয়াম টিউবারকিউলোসিস ব্যাকটেরিয়া", "বাতাসের মাধ্যমে সংক্রমণ"]},
+    "symptoms": {"en": ["Persistent cough", "Night sweats", "Fever", "Weight loss"], "bn": ["দীর্ঘদিনের কাশি", "রাতে ঘাম", "জ্বর", "ওজন কমে যাওয়া"]},
+    "prevention": {"en": ["Early testing and treatment", "Good ventilation", "Follow public health advice"], "bn": ["দ্রুত পরীক্ষা ও চিকিৎসা", "ঘরে বাতাস চলাচলের ব্যবস্থা", "স্বাস্থ্যবিধি মেনে চলা"]}
+  },
+  {
+    "id": 9,
+    "name": {"en": "Gastritis", "bn": "গ্যাস্ট্রাইটিস"},
+    "description": {"en": "Inflammation of the stomach lining.", "bn": "পাকস্থলীর ভেতরের আবরণে প্রদাহ।"},
+    "causes": {"en": ["H. pylori infection", "Some pain medicines", "Alcohol"], "bn": ["এইচ. পাইলোরি সংক্রমণ", "কিছু ব্যথার ওষুধ", "অ্যালকোহল"]},
+    "symptoms": {"en": ["Upper abdominal pain", "Nausea", "Bloating", "Indigestion"], "bn": ["পেটের ওপরের অংশে ব্যথা", "বমি বমি ভাব", "পেট ফাঁপা", "বদহজম"]},
+    "prevention": {"en": ["Use medicines as directed", "Avoid personal triggers", "Seek care for persistent symptoms"], "bn": ["নির্দেশনা অনুযায়ী ওষুধ খাওয়া", "যেসব খাবারে সমস্যা হয় তা এড়িয়ে চলা", "সমস্যা দীর্ঘস্থায়ী হলে চিকিৎসা নেওয়া"]}
+  },
+  {
+    "id": 10,
+    "name": {"en": "Migraine", "bn": "মাইগ্রেন"},
+    "description": {"en": "A neurological condition that can cause recurring severe headaches.", "bn": "স্নায়ুতন্ত্রের একটি সমস্যা, যাতে বারবার তীব্র মাথাব্যথা হতে পারে।"},
+    "causes": {"en": ["Genetic factors", "Sleep changes", "Stress", "Certain triggers"], "bn": ["বংশগত কারণ", "ঘুমের পরিবর্তন", "মানসিক চাপ", "কিছু নির্দিষ্ট উদ্দীপক"]},
+    "symptoms": {"en": ["Severe headache", "Nausea", "Sensitivity to light", "Sensitivity to sound"], "bn": ["তীব্র মাথাব্যথা", "বমি বমি ভাব", "আলোতে অস্বস্তি", "শব্দে অস্বস্তি"]},
+    "prevention": {"en": ["Maintain regular sleep", "Identify triggers", "Follow medical advice"], "bn": ["নিয়মিত ঘুম", "সমস্যা বাড়ায় এমন কারণ চিহ্নিত করা", "চিকিৎসকের পরামর্শ মেনে চলা"]}
+  },
+  {
+    "id": 11,
+    "name": {"en": "Urinary Tract Infection (UTI)", "bn": "মূত্রনালির সংক্রমণ"},
+    "description": {"en": "An infection affecting parts of the urinary system.", "bn": "মূত্রতন্ত্রের কোনো অংশে হওয়া সংক্রমণ।"},
+    "causes": {"en": ["Usually bacteria entering the urinary tract"], "bn": ["সাধারণত ব্যাকটেরিয়া মূত্রনালিতে প্রবেশ করলে"]},
+    "symptoms": {"en": ["Painful urination", "Frequent urination", "Lower abdominal discomfort"], "bn": ["প্রস্রাবে ব্যথা", "ঘন ঘন প্রস্রাব", "তলপেটে অস্বস্তি"]},
+    "prevention": {"en": ["Drink adequate water", "Maintain personal hygiene", "Seek care when symptoms occur"], "bn": ["পর্যাপ্ত পানি পান", "ব্যক্তিগত পরিচ্ছন্নতা বজায় রাখা", "লক্ষণ দেখা দিলে চিকিৎসা নেওয়া"]}
+  },
+  {
+    "id": 12,
+    "name": {"en": "Chickenpox", "bn": "জলবসন্ত"},
+    "description": {"en": "A contagious viral infection that causes an itchy rash.", "bn": "চুলকানিযুক্ত ফুসকুড়ি সৃষ্টি করে এমন সংক্রামক ভাইরাসজনিত রোগ।"},
+    "causes": {"en": ["Varicella-zoster virus", "Contact with an infected person"], "bn": ["ভ্যারিসেলা-জোস্টার ভাইরাস", "আক্রান্ত ব্যক্তির সংস্পর্শ"]},
+    "symptoms": {"en": ["Itchy blisters", "Fever", "Tiredness"], "bn": ["চুলকানিযুক্ত ফোসকা", "জ্বর", "ক্লান্তি"]},
+    "prevention": {"en": ["Chickenpox vaccination", "Avoid close contact with infected people"], "bn": ["জলবসন্তের টিকা", "আক্রান্ত ব্যক্তির কাছাকাছি যাওয়া এড়িয়ে চলা"]}
+  },
+  {
+    "id": 13,
+    "name": {"en": "Conjunctivitis", "bn": "চোখ ওঠা"},
+    "description": {"en": "Inflammation of the thin membrane covering the eye.", "bn": "চোখের ওপরের পাতলা আবরণে প্রদাহ।"},
+    "causes": {"en": ["Viruses", "Bacteria", "Allergies"], "bn": ["ভাইরাস", "ব্যাকটেরিয়া", "অ্যালার্জি"]},
+    "symptoms": {"en": ["Red eyes", "Itching", "Watering", "Discharge"], "bn": ["চোখ লাল হওয়া", "চুলকানি", "চোখ দিয়ে পানি পড়া", "চোখে ময়লা জমা"]},
+    "prevention": {"en": ["Wash hands", "Avoid touching eyes", "Do not share towels"], "bn": ["হাত ধোয়া", "চোখে হাত না দেওয়া", "তোয়ালে ভাগাভাগি না করা"]}
+  },
+  {
+    "id": 14,
+    "name": {"en": "Anemia", "bn": "রক্তস্বল্পতা"},
+    "description": {"en": "A condition in which the blood has insufficient healthy red blood cells or hemoglobin.", "bn": "রক্তে সুস্থ লোহিত রক্তকণিকা বা হিমোগ্লোবিনের পরিমাণ কমে যাওয়ার অবস্থা।"},
+    "causes": {"en": ["Iron deficiency", "Vitamin deficiency", "Blood loss", "Some chronic diseases"], "bn": ["আয়রনের ঘাটতি", "ভিটামিনের ঘাটতি", "রক্তক্ষরণ", "কিছু দীর্ঘমেয়াদি রোগ"]},
+    "symptoms": {"en": ["Fatigue", "Weakness", "Dizziness", "Pale skin"], "bn": ["ক্লান্তি", "দুর্বলতা", "মাথা ঘোরা", "ত্বক ফ্যাকাশে হওয়া"]},
+    "prevention": {"en": ["Eat a balanced diet", "Treat the underlying cause", "Follow medical advice"], "bn": ["সুষম খাবার খাওয়া", "মূল কারণের চিকিৎসা", "চিকিৎসকের পরামর্শ মেনে চলা"]}
+  },
+  {
+    "id": 15,
+    "name": {"en": "Heart Disease", "bn": "হৃদরোগ"},
+    "description": {"en": "A group of conditions affecting the heart and blood vessels.", "bn": "হৃদযন্ত্র ও রক্তনালিকে প্রভাবিত করে এমন বিভিন্ন রোগের সমষ্টি।"},
+    "causes": {"en": ["High blood pressure", "High cholesterol", "Smoking", "Diabetes"], "bn": ["উচ্চ রক্তচাপ", "উচ্চ কোলেস্টেরল", "ধূমপান", "ডায়াবেটিস"]},
+    "symptoms": {"en": ["Chest discomfort", "Shortness of breath", "Fatigue", "Palpitations"], "bn": ["বুকে অস্বস্তি", "শ্বাসকষ্ট", "ক্লান্তি", "হৃদস্পন্দন বেড়ে যাওয়া"]},
+    "prevention": {"en": ["Avoid smoking", "Exercise regularly", "Eat a heart-healthy diet", "Monitor health risks"], "bn": ["ধূমপান এড়িয়ে চলা", "নিয়মিত ব্যায়াম", "হৃদযন্ত্রের জন্য উপকারী খাবার", "স্বাস্থ্যঝুঁকি পরীক্ষা করা"]}
+  },
+  {
+    "id": 16,
+    "name": {"en": "Arthritis", "bn": "আর্থ্রাইটিস"},
+    "description": {"en": "A condition involving inflammation or damage in one or more joints.", "bn": "এক বা একাধিক জয়েন্টে প্রদাহ বা ক্ষতি হওয়ার অবস্থা।"},
+    "causes": {"en": ["Age-related changes", "Autoimmune conditions", "Joint injury"], "bn": ["বয়সজনিত পরিবর্তন", "অটোইমিউন রোগ", "জয়েন্টে আঘাত"]},
+    "symptoms": {"en": ["Joint pain", "Swelling", "Stiffness", "Reduced movement"], "bn": ["জয়েন্টে ব্যথা", "ফুলে যাওয়া", "শক্ত হয়ে থাকা", "নড়াচড়ায় অসুবিধা"]},
+    "prevention": {"en": ["Maintain a healthy weight", "Stay physically active", "Protect joints from injury"], "bn": ["স্বাস্থ্যকর ওজন বজায় রাখা", "শারীরিকভাবে সক্রিয় থাকা", "জয়েন্টে আঘাত এড়িয়ে চলা"]}
+  },
+  {
+    "id": 17,
+    "name": {"en": "Eczema", "bn": "একজিমা"},
+    "description": {"en": "A group of conditions that cause inflamed, itchy and irritated skin.", "bn": "ত্বকে প্রদাহ, চুলকানি ও জ্বালাপোড়া সৃষ্টি করে এমন কিছু সমস্যার সমষ্টি।"},
+    "causes": {"en": ["Skin barrier problems", "Genetic factors", "Environmental triggers"], "bn": ["ত্বকের সুরক্ষাব্যবস্থার সমস্যা", "বংশগত কারণ", "পরিবেশগত উদ্দীপক"]},
+    "symptoms": {"en": ["Itching", "Dry skin", "Red patches", "Skin irritation"], "bn": ["চুলকানি", "শুষ্ক ত্বক", "লালচে দাগ", "ত্বকে জ্বালাপোড়া"]},
+    "prevention": {"en": ["Moisturize skin", "Avoid personal triggers", "Use gentle skin products"], "bn": ["ত্বকে ময়েশ্চারাইজার ব্যবহার", "যেসব কারণে সমস্যা বাড়ে তা এড়িয়ে চলা", "মৃদু ত্বক পরিচর্যার পণ্য ব্যবহার"]}
+  },
+  {
+    "id": 18,
+    "name": {"en": "Food Poisoning", "bn": "খাদ্যে বিষক্রিয়া"},
+    "description": {"en": "An illness caused by eating contaminated food or drinking contaminated water.", "bn": "দূষিত খাবার খাওয়া বা পানি পান করার ফলে হওয়া অসুস্থতা।"},
+    "causes": {"en": ["Bacteria", "Viruses", "Toxins in contaminated food"], "bn": ["ব্যাকটেরিয়া", "ভাইরাস", "দূষিত খাবারের বিষাক্ত পদার্থ"]},
+    "symptoms": {"en": ["Nausea", "Vomiting", "Diarrhea", "Stomach cramps"], "bn": ["বমি বমি ভাব", "বমি", "ডায়রিয়া", "পেটে মোচড়ানো ব্যথা"]},
+    "prevention": {"en": ["Cook food thoroughly", "Wash hands", "Store food safely", "Drink safe water"], "bn": ["খাবার ভালোভাবে রান্না করা", "হাত ধোয়া", "নিরাপদভাবে খাবার সংরক্ষণ", "নিরাপদ পানি পান"]}
+  },
+  {
+    "id": 19,
+    "name": {"en": "Sinusitis", "bn": "সাইনুসাইটিস"},
+    "description": {"en": "Inflammation of the tissue lining the sinuses.", "bn": "সাইনাসের ভেতরের আবরণে প্রদাহ।"},
+    "causes": {"en": ["Viral infections", "Allergies", "Sometimes bacterial infections"], "bn": ["ভাইরাসজনিত সংক্রমণ", "অ্যালার্জি", "কখনো ব্যাকটেরিয়ার সংক্রমণ"]},
+    "symptoms": {"en": ["Facial pressure", "Nasal congestion", "Headache", "Thick nasal discharge"], "bn": ["মুখে চাপ অনুভব", "নাক বন্ধ", "মাথাব্যথা", "ঘন নাকের সর্দি"]},
+    "prevention": {"en": ["Manage allergies", "Avoid smoke", "Practice hand hygiene"], "bn": ["অ্যালার্জি নিয়ন্ত্রণ", "ধোঁয়া এড়িয়ে চলা", "হাত পরিষ্কার রাখা"]}
+  },
+  {
+    "id": 20,
+    "name": {"en": "Peptic Ulcer", "bn": "পেপটিক আলসার"},
+    "description": {"en": "An open sore in the lining of the stomach or upper small intestine.", "bn": "পাকস্থলী বা ক্ষুদ্রান্ত্রের শুরুর অংশের আবরণে ঘা।"},
+    "causes": {"en": ["H. pylori infection", "Frequent use of certain anti-inflammatory medicines"], "bn": ["এইচ. পাইলোরি সংক্রমণ", "কিছু প্রদাহনাশক ওষুধের ঘন ঘন ব্যবহার"]},
+    "symptoms": {"en": ["Burning stomach pain", "Nausea", "Bloating", "Indigestion"], "bn": ["পেটে জ্বালাপোড়া ব্যথা", "বমি বমি ভাব", "পেট ফাঁপা", "বদহজম"]},
+    "prevention": {"en": ["Use medicines as directed", "Get appropriate treatment for H. pylori", "Avoid smoking"], "bn": ["নির্দেশনা অনুযায়ী ওষুধ খাওয়া", "এইচ. পাইলোরির যথাযথ চিকিৎসা", "ধূমপান এড়িয়ে চলা"]}
+  }
+]

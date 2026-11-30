@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Diagnosis | HealthBridge AI</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* DIAGNOSIS PAGE PREMIUM DESIGN */
+
+.diagnosis-page {
+    width: 100%;
+    max-width: 1450px;
+    margin: 0 auto;
+}
+
+.diagnosis-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.diagnosis-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 16px;
+    background: white;
+    color: #087f5b;
+    border: 1px solid #e1ebe5;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.diagnosis-back:hover {
+    background: #e7f5ed;
+}
+
+.diagnosis-breadcrumb {
+    color: #87948b;
+    font-size: 12px;
+}
+
+.diagnosis-page .welcome-section {
+    margin-bottom: 25px;
+}
+
+.diagnosis-form-card {
+    padding: 30px;
+    margin-bottom: 22px;
+}
+
+.diagnosis-form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.diagnosis-form-header h2 {
+    font-size: 21px;
+    color: #203b2e;
+}
+
+.diagnosis-description {
+    color: #849188;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.language-select {
+    min-width: 130px;
+    padding: 11px 14px;
+    border: 1px solid #dfe9e3;
+    border-radius: 10px;
+    background: #f9fcfa;
+    color: #294537;
+    font-size: 13px;
+    outline: none;
+}
+
+.field-label {
+    display: block;
+    font-size: 14px;
+    color: #294537;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+#symptoms {
+    display: block;
+    width: 100%;
+    min-height: 155px;
+    padding: 17px;
+    border: 1px solid #dfe9e3;
+    border-radius: 12px;
+    background: #fbfdfb;
+    color: #263b31;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.7;
+    resize: vertical;
+    outline: none;
+    transition: .2s;
+}
+
+#symptoms:focus {
+    border-color: #70bd97;
+    box-shadow: 0 0 0 4px rgba(8,127,91,.07);
+}
+
+#symptoms::placeholder {
+    color: #9aa79f;
+}
+
+.pain-panel {
+    margin-top: 27px;
+    padding: 24px;
+    background: #f7faf8;
+    border: 1px solid #e5eee8;
+    border-radius: 15px;
+}
+
+.pain-panel h3 {
+    color: #294537;
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.pain-panel > p {
+    color: #849188;
+    font-size: 13px;
+}
+
+.pain-scale {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0 15px;
+    color: #718078;
+    font-size: 12px;
+}
+
+#painValue {
+    font-size: 28px;
+    color: #087f5b;
+}
+
+#painSlider {
+    width: 100%;
+    accent-color: #087f5b;
+    cursor: pointer;
+}
+
+#painResult {
+    margin-top: 19px;
+    padding: 16px;
+    border-radius: 11px;
+    transition: background .2s;
+}
+
+#painLevel {
+    font-size: 14px;
+    color: #294537;
+}
+
+#painAdvice {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #52665a;
+}
+
+#analyzeButton {
+    margin-top: 23px;
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+#analyzeButton:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+#loadingMessage {
+    margin-top: 18px;
+    padding: 15px;
+    background: #e7f5ed;
+    color: #087f5b;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+#result {
+    display: none;
+    margin-top: 28px;
+    padding: 25px;
+    background: #f5faf6;
+    border: 1px solid #dfece3;
+    border-radius: 15px;
+}
+
+#resultTitle {
+    font-size: 21px;
+    color: #203b2e;
+    margin-bottom: 18px;
+}
+
+.result-item {
+    background: white;
+    padding: 23px;
+    margin-bottom: 17px;
+    border: 1px solid #e2ece5;
+    border-radius: 13px;
+    box-shadow: 0 4px 14px rgba(24,65,45,.04);
+}
+
+.result-item h3 {
+    color: #087f5b;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.result-item p {
+    color: #627368;
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+.result-item h4 {
+    color: #294537;
+    font-size: 14px;
+    margin-top: 20px;
+    margin-bottom: 9px;
+}
+
+.result-item ul {
+    padding-left: 22px;
+    color: #627368;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.matched-label {
+    margin-top: 13px;
+    padding: 11px 13px;
+    background: #eaf6ef;
+    border-radius: 9px;
+    color: #087f5b !important;
+}
+
+#resultNotice {
+    margin-top: 20px;
+    padding: 14px;
+    background: #fff8e7;
+    border: 1px solid #f3e5bd;
+    border-radius: 10px;
+    color: #78602c;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.diagnosis-notice {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 23px 25px;
+    margin-bottom: 20px;
+    background: #fffaf0;
+    border: 1px solid #f2e8ca;
+    border-radius: 14px;
+}
+
+.diagnosis-notice-icon {
+    color: #bd8b28;
+    font-size: 23px;
+}
+
+.diagnosis-notice h3 {
+    font-size: 15px;
+    color: #6d5727;
+    margin-bottom: 6px;
+}
+
+.diagnosis-notice p {
+    color: #786d52;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+@media(max-width:700px) {
+    .diagnosis-form-card {
+        padding: 19px;
+    }
+
+    .diagnosis-top {
+        align-items: flex-start;
+    }
+
+    .diagnosis-breadcrumb {
+        display: none;
+    }
+
+    .pain-panel {
+        padding: 17px;
+    }
+
+    #result {
+        padding: 15px;
+    }
+
+    .result-item {
+        padding: 17px;
+    }
+
+    .diagnosis-form-header {
+        align-items: flex-start;
+    }
+}
+</style>
+<script src="layout.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+    <div class="logo">✚ <span>HealthBridge</span></div>
+
+    <p class="menu-label">MAIN MENU</p>
+
+    <nav>
+        <a class="nav-item" href="index.html">▦ <span>Dashboard</span></a>
+        <a class="nav-item" href="diseases.html">♡ <span>Disease Information</span></a>
+        <a class="nav-item" href="chatbot.html">◉ <span>AI Assistant</span></a>
+        <a class="nav-item" href="history.html">◷ <span>Medical History</span></a>
+    </nav>
+
+    <p class="menu-label">PERSONAL</p>
+
+    <nav>
+        <a class="nav-item" href="appointments.html">▣ <span>Appointments</span></a>
+        <a class="nav-item" href="profile.html">⚙ <span>My Profile</span></a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="help-card">
+            <div class="help-icon">?</div>
+            <strong>Need Help?</strong>
+            <p>We're here to help you.</p>
+            <button>Contact Support</button>
+        </div>
+        <div class="sidebar-footer">HEALTHBRIDGE AI © 2026</div>
+    </div>
+</aside>
+
+<main class="main-content">
+<div class="diagnosis-page">
+
+    <div class="diagnosis-top">
+        <a href="index.html" class="diagnosis-back">← Back to Dashboard</a>
+        <span class="diagnosis-breadcrumb">HealthBridge / AI Diagnosis</span>
+    </div>
+
+    <header class="topbar">
+        <div>
+            <h2 id="pageTitle">AI Diagnosis</h2>
+            <p id="pageSubtitle">Explore possible health conditions with symptom matching.</p>
+        </div>
+    </header>
+
+    <section class="welcome-section">
+        <div>
+            <span class="tag">HEALTH INFORMATION TOOL</span>
+            <h1 id="welcomeTitle">Understand Your<br><span>Health Better.</span></h1>
+            <p id="welcomeDescription">Share your symptoms and get helpful health information in Bangla or English.</p>
+        </div>
+        <div class="welcome-art">
+            <div class="art-circle">
+                <div class="medical-symbol">✚</div>
+                <div class="art-caption">HEALTHBRIDGE AI</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-card diagnosis-form-card">
+
+        <div class="diagnosis-form-header">
+            <h2 id="formTitle">Start Your AI Diagnosis</h2>
+
+            <select id="language" class="language-select">
+                <option value="en">English</option>
+                <option value="bn">বাংলা</option>
+            </select>
+        </div>
+
+        <p id="formDescription" class="diagnosis-description">
+            Describe your symptoms and select your pain level.
+        </p>
+
+        <div>
+            <label for="symptoms" class="field-label" id="symptomLabel">
+                Describe Your Symptoms
+            </label>
+
+            <textarea
+                id="symptoms"
+                rows="6"
+                placeholder="Example: I have fever, headache and cough..."
+            ></textarea>
+        </div>
+
+        <div class="pain-panel">
+            <h3 id="painHeading">Pain Level</h3>
+            <p id="painDescription">How severe is your pain? Select from 1 to 10.</p>
+
+            <div class="pain-scale">
+                <span id="painMin">1 - Mild</span>
+                <strong id="painValue">5</strong>
+                <span id="painMax">10 - Severe</span>
+            </div>
+
+            <input
+                type="range"
+                id="painSlider"
+                min="1"
+                max="10"
+                value="5"
+                step="1"
+            >
+
+            <div id="painResult">
+                <strong id="painLevel">Moderate pain</strong>
+                <p id="painAdvice">
+                    Monitor your symptoms. Seek medical advice if the pain persists or worsens.
+                </p>
+            </div>
+        </div>
+
+        <button class="primary-button" id="analyzeButton">
+            Analyze Symptoms →
+        </button>
+
+        <div id="loadingMessage" style="display:none;">
+            Analyzing your symptoms...
+        </div>
+
+        <div id="result">
+            <h2 id="resultTitle">Possible Conditions</h2>
+            <div id="resultList"></div>
+            <p id="resultNotice"></p>
+        </div>
+
+    </section>
+
+    <section class="diagnosis-notice">
+        <div class="diagnosis-notice-icon">ⓘ</div>
+        <div>
+            <h3 id="noticeTitle">Important Health Notice</h3>
+            <p id="noticeText">
+                This tool provides educational symptom matching, not a confirmed medical diagnosis.
+                Always consult a qualified healthcare professional.
+            </p>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        HealthBridge AI · Your Health Companion
+        <span>Medical information is educational, not a confirmed diagnosis.</span>
+    </footer>
+
+</div>
+</main>
+</div>
+
+<script src="activity.js"></script>
+<script>
+const API_URL = "http://127.0.0.1:5000/api/analyze";
+
+const language = document.getElementById("language");
+const symptomsInput = document.getElementById("symptoms");
+const painSlider = document.getElementById("painSlider");
+const painValue = document.getElementById("painValue");
+const painLevel = document.getElementById("painLevel");
+const painAdvice = document.getElementById("painAdvice");
+const painResult = document.getElementById("painResult");
+
+const analyzeButton = document.getElementById("analyzeButton");
+const result = document.getElementById("result");
+const resultList = document.getElementById("resultList");
+const resultNotice = document.getElementById("resultNotice");
+const loadingMessage = document.getElementById("loadingMessage");
+
+const translations = {
+    en: {
+        pageTitle: "AI Diagnosis",
+        pageSubtitle: "Explore possible health conditions with symptom matching.",
+        welcomeDescription: "Share your symptoms and get helpful health information in Bangla or English.",
+        formTitle: "Start Your AI Diagnosis",
+        formDescription: "Describe your symptoms and select your pain level.",
+        symptomLabel: "Describe Your Symptoms",
+        placeholder: "Example: I have fever, headache and cough...",
+        painHeading: "Pain Level",
+        painDescription: "How severe is your pain? Select from 1 to 10.",
+        painMin: "1 - Mild",
+        painMax: "10 - Severe",
+        mild: "Mild pain",
+        moderate: "Moderate pain",
+        severe: "Severe pain",
+        mildAdvice: "Your reported pain is mild. Monitor your symptoms.",
+        moderateAdvice: "Your reported pain is moderate. Seek medical advice if it persists or worsens.",
+        severeAdvice: "Your reported pain is severe. Consider prompt medical evaluation. Seek emergency care for chest pain, breathing difficulty or fainting.",
+        button: "Analyze Symptoms →",
+        loading: "Analyzing your symptoms...",
+        resultTitle: "Possible Conditions",
+        noMatch: "No matching condition was found in the current disease database. This does not rule out illness. Please consult a healthcare professional if you are concerned.",
+        matched: "Matched symptoms:",
+        notice: "These are possible matches from the current database, not an AI diagnosis or confirmation of disease. Consult a qualified healthcare professional.",
+        noticeTitle: "Important Health Notice",
+        noticeText: "This tool provides educational symptom matching, not a confirmed medical diagnosis. Always consult a qualified healthcare professional.",
+        empty: "Please describe your symptoms first.",
+        error: "Could not connect to the backend. Make sure the Flask server is running."
+    },
+    bn: {
+        pageTitle: "AI রোগ বিশ্লেষণ",
+        pageSubtitle: "উপসর্গের মিলের মাধ্যমে সম্ভাব্য স্বাস্থ্য সমস্যা জানুন।",
+        welcomeDescription: "আপনার উপসর্গ লিখুন এবং বাংলা বা ইংরেজিতে স্বাস্থ্যসংক্রান্ত তথ্য জানুন।",
+        formTitle: "AI রোগ বিশ্লেষণ শুরু করুন",
+        formDescription: "আপনার উপসর্গ লিখুন এবং ব্যথার মাত্রা নির্বাচন করুন।",
+        symptomLabel: "আপনার উপসর্গ লিখুন",
+        placeholder: "উদাহরণ: আমার জ্বর, মাথাব্যথা ও কাশি হচ্ছে...",
+        painHeading: "ব্যথার মাত্রা",
+        painDescription: "আপনার ব্যথা কতটা তীব্র? ১ থেকে ১০ নির্বাচন করুন।",
+        painMin: "১ - হালকা",
+        painMax: "১০ - তীব্র",
+        mild: "হালকা ব্যথা",
+        moderate: "মাঝারি ব্যথা",
+        severe: "তীব্র ব্যথা",
+        mildAdvice: "আপনার উল্লেখ করা ব্যথা হালকা। উপসর্গের দিকে নজর রাখুন।",
+        moderateAdvice: "আপনার উল্লেখ করা ব্যথা মাঝারি। না কমলে বা বাড়লে চিকিৎসকের পরামর্শ নিন।",
+        severeAdvice: "আপনার উল্লেখ করা ব্যথা তীব্র। দ্রুত চিকিৎসকের মূল্যায়ন নিন। বুকে ব্যথা, শ্বাসকষ্ট বা অজ্ঞান হলে জরুরি চিকিৎসা নিন।",
+        button: "উপসর্গ বিশ্লেষণ করুন →",
+        loading: "আপনার উপসর্গ বিশ্লেষণ করা হচ্ছে...",
+        resultTitle: "সম্ভাব্য রোগ",
+        noMatch: "বর্তমান রোগের তথ্যভান্ডারে কোনো মিল পাওয়া যায়নি। এতে রোগ নেই এমন প্রমাণ হয় না। উদ্বেগ থাকলে চিকিৎসকের পরামর্শ নিন।",
+        matched: "মিলে যাওয়া উপসর্গ:",
+        notice: "এগুলো বর্তমান তথ্যভান্ডারের সম্ভাব্য মিল, AI রোগ নির্ণয় বা নিশ্চিত রোগের ফলাফল নয়। চিকিৎসকের পরামর্শ নিন।",
+        noticeTitle: "গুরুত্বপূর্ণ স্বাস্থ্য সতর্কতা",
+        noticeText: "এই টুলটি শিক্ষামূলক উপসর্গ মিলিয়ে দেখায়; নিশ্চিত রোগ নির্ণয় করে না। চিকিৎসকের পরামর্শ নিন।",
+        empty: "অনুগ্রহ করে প্রথমে আপনার উপসর্গ লিখুন।",
+        error: "Backend-এর সঙ্গে যোগাযোগ করা যাচ্ছে না। Flask server চালু আছে কি না দেখুন।"
+    }
+};
+
+function updatePain() {
+    const value = Number(painSlider.value);
+    const t = translations[language.value];
+
+    painValue.textContent = value;
+
+    if (value <= 3) {
+        painLevel.textContent = t.mild;
+        painAdvice.textContent = t.mildAdvice;
+        painResult.style.background = "#e9f5e2";
+    } else if (value <= 6) {
+        painLevel.textContent = t.moderate;
+        painAdvice.textContent = t.moderateAdvice;
+        painResult.style.background = "#fff3cd";
+    } else {
+        painLevel.textContent = t.severe;
+        painAdvice.textContent = t.severeAdvice;
+        painResult.style.background = "#f8d7da";
+    }
+}
+
+function changeLanguage() {
+    const t = translations[language.value];
+
+    document.getElementById("pageTitle").textContent = t.pageTitle;
+    document.getElementById("pageSubtitle").textContent = t.pageSubtitle;
+    document.getElementById("welcomeDescription").textContent = t.welcomeDescription;
+    document.getElementById("formTitle").textContent = t.formTitle;
+    document.getElementById("formDescription").textContent = t.formDescription;
+    document.getElementById("symptomLabel").textContent = t.symptomLabel;
+    document.getElementById("painHeading").textContent = t.painHeading;
+    document.getElementById("painDescription").textContent = t.painDescription;
+    document.getElementById("painMin").textContent = t.painMin;
+    document.getElementById("painMax").textContent = t.painMax;
+    document.getElementById("analyzeButton").textContent = t.button;
+    document.getElementById("noticeTitle").textContent = t.noticeTitle;
+    document.getElementById("noticeText").textContent = t.noticeText;
+
+    symptomsInput.placeholder = t.placeholder;
+    loadingMessage.textContent = t.loading;
+
+    updatePain();
+    result.style.display = "none";
+}
+
+function showResults(data) {
+    const t = translations[language.value];
+
+    result.style.display = "block";
+    resultList.innerHTML = "";
+
+    document.getElementById("resultTitle").textContent = t.resultTitle;
+
+    if (!data.results || data.results.length === 0) {
+        const message = document.createElement("p");
+        message.textContent = t.noMatch;
+        resultList.appendChild(message);
+    } else {
+        data.results.forEach(item => {
+            const card = document.createElement("div");
+            card.className = "result-item";
+
+            const name = document.createElement("h3");
+            name.textContent = item.name[language.value] || item.name.en || "Condition";
+
+            const description = document.createElement("p");
+            description.textContent =
+                item.description[language.value] ||
+                item.description.en || "";
+
+            const matched = document.createElement("p");
+            matched.className = "matched-label";
+            matched.textContent =
+                t.matched + " " + (item.matched_symptoms || []).join(", ");
+
+            const causesTitle = document.createElement("h4");
+            causesTitle.textContent = language.value === "bn" ? "রোগের কারণ" : "Causes";
+
+            const causes = document.createElement("ul");
+            const causeList = item.causes?.[language.value] || item.causes?.en || [];
+
+            causeList.forEach(cause => {
+                const li = document.createElement("li");
+                li.textContent = cause;
+                causes.appendChild(li);
+            });
+
+            const symptomsTitle = document.createElement("h4");
+            symptomsTitle.textContent = language.value === "bn" ? "সাধারণ উপসর্গ" : "Common Symptoms";
+
+            const symptoms = document.createElement("ul");
+            const symptomList = item.symptoms?.[language.value] || item.symptoms?.en || [];
+
+            symptomList.forEach(symptom => {
+                const li = document.createElement("li");
+                li.textContent = symptom;
+                symptoms.appendChild(li);
+            });
+
+            const preventionTitle = document.createElement("h4");
+            preventionTitle.textContent = language.value === "bn" ? "প্রতিরোধের উপায়" : "Prevention";
+
+            const prevention = document.createElement("p");
+            const preventionData =
+                item.prevention?.[language.value] ||
+                item.prevention?.en || [];
+
+            prevention.textContent = Array.isArray(preventionData)
+                ? preventionData.join(", ")
+                : preventionData;
+
+            card.appendChild(name);
+            card.appendChild(description);
+            card.appendChild(matched);
+            card.appendChild(causesTitle);
+            card.appendChild(causes);
+            card.appendChild(symptomsTitle);
+            card.appendChild(symptoms);
+            card.appendChild(preventionTitle);
+            card.appendChild(prevention);
+
+            resultList.appendChild(card);
+        });
+    }
+
+    resultNotice.textContent = t.notice;
+}
+
+analyzeButton.addEventListener("click", async function () {
+    const t = translations[language.value];
+    const symptomText = symptomsInput.value.trim();
+
+    if (!symptomText) {
+        alert(t.empty);
+        return;
+    }
+
+    analyzeButton.disabled = true;
+    loadingMessage.style.display = "block";
+    result.style.display = "none";
+
+    try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                symptoms: symptomText,
+                language: language.value,
+                pain_level: Number(painSlider.value)
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || t.error);
+        }
+
+        showResults(data);
+
+        // Save successful AI assessment
+        try {
+            const assessments = JSON.parse(
+                localStorage.getItem("healthBridgeAssessments") || "[]"
+            );
+
+            assessments.unshift({
+                date: new Date().toISOString(),
+                symptoms: symptomText,
+                pain_level: Number(painSlider.value),
+                results: data.results || []
+            });
+
+            localStorage.setItem(
+                "healthBridgeAssessments",
+                JSON.stringify(assessments)
+            );
+
+            // Log to Recent Activity
+            const topMatch = (data.results && data.results[0])
+                ? (data.results[0].name.en || data.results[0].name[language.value] || "")
+                : "";
+
+            hbSaveActivity(
+                "assessed",
+                topMatch
+                    ? "Top match: " + topMatch + " (pain " + painSlider.value + "/10)"
+                    : "No matching condition (pain " + painSlider.value + "/10)"
+            );
+
+        } catch (error) {
+            console.error("Could not save assessment:", error);
+        }
+
+    } catch (error) {
+        result.style.display = "block";
+        resultList.textContent = error.message || t.error;
+        resultNotice.textContent = "";
+    } finally {
+        loadingMessage.style.display = "none";
+        analyzeButton.disabled = false;
+    }
+});
+
+language.addEventListener("change", changeLanguage);
+painSlider.addEventListener("input", updatePain);
+
+updatePain();
+</script>
+
+</body>
+</html>

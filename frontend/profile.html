@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthBridge AI | My Profile</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f8f5;
+    color: #203b31;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 275px;
+    background: linear-gradient(180deg, #07845f, #087451);
+    color: white;
+    padding: 38px 28px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 65px;
+}
+
+.menu-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    color: #b9e6d6;
+    margin-bottom: 20px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.nav-item {
+    display: block;
+    text-decoration: none;
+    color: #e5fff5;
+    padding: 14px 10px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: rgba(255,255,255,.15);
+    color: white;
+}
+
+.personal-label {
+    margin-top: 28px;
+}
+
+/* MAIN CONTENT */
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px 46px;
+}
+
+.top-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.back {
+    display: inline-block;
+    text-decoration: none;
+    color: #07845f;
+    background: white;
+    border: 1px solid #dcebe3;
+    padding: 14px 19px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.back:hover {
+    background: #eaf7f0;
+}
+
+.breadcrumb {
+    font-size: 13px;
+    color: #8a9b91;
+}
+
+.page-heading {
+    margin-bottom: 30px;
+}
+
+.page-heading h1 {
+    font-size: 27px;
+    margin-bottom: 9px;
+}
+
+.page-heading p {
+    font-size: 14px;
+    color: #7c8e83;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(110deg, #e1f5eb, #edf8f2);
+    border: 1px solid #d7eee1;
+    border-radius: 22px;
+    padding: 35px 42px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 28px;
+}
+
+.avatar {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    background: #c5ead6;
+    border: 7px solid #d5f0df;
+    color: #07845f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.hero-text span {
+    color: #07845f;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero-text h2 {
+    font-size: 29px;
+    margin: 12px 0 9px;
+    color: #155c43;
+}
+
+.hero-text p {
+    color: #6d8276;
+    font-size: 14px;
+}
+
+.hero-text small {
+    display: inline-block;
+    margin-top: 14px;
+    color: #07845f;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+/* PROFILE CARD */
+.card {
+    background: white;
+    border: 1px solid #e0ece5;
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: 0 8px 28px rgba(24, 70, 48, .035);
+    margin-bottom: 25px;
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.card-heading h2 {
+    font-size: 21px;
+    color: #203b31;
+}
+
+.card-description {
+    color: #829188;
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    color: #304c3e;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #dce9e1;
+    border-radius: 11px;
+    background: #fbfdfb;
+    color: #263e32;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #15966c;
+    box-shadow: 0 0 0 3px rgba(21,150,108,.09);
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+button {
+    border: 0;
+    border-radius: 10px;
+    padding: 13px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    opacity: .88;
+    transform: translateY(-1px);
+}
+
+.save {
+    background: #07845f;
+    color: white;
+}
+
+.edit {
+    background: #e8f5ed;
+    color: #087653;
+}
+
+.reset {
+    background: #fff0ee;
+    color: #c45d53;
+}
+
+.status {
+    margin-top: 17px;
+    min-height: 18px;
+    color: #07845f;
+    font-size: 13px;
+}
+
+.notice {
+    background: #fff9e9;
+    border: 1px solid #f1e5c5;
+    color: #806a36;
+    border-radius: 13px;
+    padding: 17px 20px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.footer {
+    text-align: center;
+    color: #8b9b91;
+    font-size: 12px;
+    padding: 28px 0 8px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 850px) {
+    .sidebar {
+        width: 220px;
+        padding: 30px 18px;
+    }
+
+    .main-content {
+        padding: 28px 24px;
+    }
+}
+
+@media(max-width: 650px) {
+    .app {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 22px;
+    }
+
+    .logo {
+        margin-bottom: 25px;
+    }
+
+    .sidebar nav {
+        gap: 5px;
+    }
+
+    .main-content {
+        padding: 22px 16px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    .hero {
+        padding: 25px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-text h2 {
+        font-size: 24px;
+    }
+
+    .card {
+        padding: 23px 18px;
+    }
+
+    .breadcrumb {
+        display: none;
+    }
+
+    .top-line {
+        margin-bottom: 25px;
+    }
+}
+</style>
+<script src="layout.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="logo">✚ HealthBridge</div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav>
+            <a class="nav-item" href="index.html">▦ &nbsp; Dashboard</a>
+            <a class="nav-item" href="diseases.html">♡ &nbsp; Disease Information</a>
+            <a class="nav-item" href="chatbot.html">◉ &nbsp; AI Assistant</a>
+            <a class="nav-item" href="history.html">◷ &nbsp; Medical History</a>
+        </nav>
+
+        <p class="menu-label personal-label">PERSONAL</p>
+
+        <nav>
+            <a class="nav-item" href="appointments.html">▣ &nbsp; Appointments</a>
+            <a class="nav-item active" href="profile.html">⚙ &nbsp; My Profile</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="top-line">
+            <a href="index.html" class="back">← Back to Dashboard</a>
+            <span class="breadcrumb">HealthBridge / My Profile</span>
+        </div>
+
+        <header class="page-heading">
+            <h1>My Profile</h1>
+            <p>Manage your personal information and health details.</p>
+        </header>
+
+        <section class="hero">
+            <div class="avatar" id="avatar">P</div>
+
+            <div class="hero-text">
+                <span>PERSONAL HEALTH PROFILE</span>
+                <h2 id="displayName">Patient Name</h2>
+                <p>Manage your HealthBridge AI patient information.</p>
+                <small>✦ &nbsp; HealthBridge AI Patient</small>
+            </div>
+        </section>
+
+        <section class="card">
+
+            <div class="card-heading">
+                <h2>Personal Information</h2>
+            </div>
+
+            <p class="card-description">
+                Keep your personal details updated for your health records.
+            </p>
+
+            <form id="profileForm">
+
+                <div class="grid">
+
+                    <div class="field">
+                        <label for="name">Full Name</label>
+                        <input id="name" type="text" placeholder="Enter your full name">
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email Address</label>
+                        <input id="email" type="email" placeholder="Enter your email">
+                    </div>
+
+                    <div class="field">
+                        <label for="phone">Phone Number</label>
+                        <input id="phone" type="tel" placeholder="Enter phone number">
+                    </div>
+
+                    <div class="field">
+                        <label for="dob">Date of Birth</label>
+                        <input id="dob" type="date">
+                    </div>
+
+                    <div class="field">
+                        <label for="gender">Gender</label>
+                        <select id="gender">
+                            <option value="">Select gender</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                            <option>Prefer not to say</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="blood">Blood Group</label>
+                        <select id="blood">
+                            <option value="">Select blood group</option>
+                            <option>A+</option>
+                            <option>A-</option>
+                            <option>B+</option>
+                            <option>B-</option>
+                            <option>AB+</option>
+                            <option>AB-</option>
+                            <option>O+</option>
+                            <option>O-</option>
+                        </select>
+                    </div>
+
+                    <div class="field full">
+                        <label for="address">Address</label>
+                        <textarea id="address" placeholder="Enter your address"></textarea>
+                    </div>
+
+                    <div class="field full">
+                        <label for="emergency">Emergency Contact</label>
+                        <input id="emergency" type="tel" placeholder="Emergency contact number">
+                    </div>
+
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="save">Save Profile</button>
+                    <button type="button" class="edit" id="editBtn">Edit Information</button>
+                    <button type="button" class="reset" id="resetBtn">Clear Form</button>
+                </div>
+
+                <p class="status" id="status"></p>
+
+            </form>
+        </section>
+
+        <div class="notice">
+            <strong>Privacy Notice:</strong>
+            Your profile information is saved only in this browser on this device.
+            It is not uploaded to a medical provider or cloud database.
+        </div>
+
+        <footer class="footer">
+            HealthBridge AI · Your Health Companion
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+const fields = [
+    "name", "email", "phone", "dob",
+    "gender", "blood", "address", "emergency"
+];
+
+const form = document.getElementById("profileForm");
+const statusText = document.getElementById("status");
+
+function updateHeader() {
+    const name = document.getElementById("name").value.trim();
+
+    document.getElementById("displayName").textContent =
+        name || "Patient Name";
+
+    document.getElementById("avatar").textContent =
+        name ? name.charAt(0).toUpperCase() : "P";
+}
+
+function loadProfile() {
+    try {
+        const saved = JSON.parse(
+            localStorage.getItem("healthBridgeProfile") || "{}"
+        );
+
+        fields.forEach(id => {
+            document.getElementById(id).value = saved[id] || "";
+        });
+
+    } catch (error) {
+        console.error("Could not load profile:", error);
+    }
+
+    updateHeader();
+}
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const profile = {};
+
+    fields.forEach(id => {
+        profile[id] = document.getElementById(id).value.trim();
+    });
+
+    try {
+        localStorage.setItem(
+            "healthBridgeProfile",
+            JSON.stringify(profile)
+        );
+
+        updateHeader();
+        statusText.textContent = "✓ Profile saved successfully!";
+
+    } catch (error) {
+        statusText.textContent = "Unable to save profile.";
+        console.error(error);
+    }
+});
+
+document.getElementById("editBtn").addEventListener("click", function() {
+    fields.forEach(id => {
+        document.getElementById(id).disabled = false;
+    });
+
+    statusText.textContent =
+        "You can now edit your information. Save when finished.";
+});
+
+document.getElementById("resetBtn").addEventListener("click", function() {
+    form.reset();
+    updateHeader();
+
+    statusText.textContent =
+        "Form cleared. Your previously saved profile is unchanged until you save.";
+});
+
+document.getElementById("name").addEventListener("input", updateHeader);
+
+loadProfile();
+</script>
+
+</body>
+</html>
