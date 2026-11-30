@@ -9,7 +9,8 @@ from datetime import datetime, timedelta
 
 from werkzeug.security import generate_password_hash, check_password_hash
 
-app = Flask(__name__)
+FRONTEND_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "frontend")
+app = Flask(__name__, static_folder=FRONTEND_DIR, static_url_path="")
 CORS(app)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -97,10 +98,8 @@ def load_diseases():
 
 @app.route("/")
 def home():
-    return jsonify({
-        "message": "MediMind AI Backend is running!"
-    })
-
+    # the website itself: http://127.0.0.1:5000/
+    return app.send_static_file("landing.html")
 
 # ---------------------------------------------------------------
 #  Authentication
